@@ -1,0 +1,3695 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" data-font="md">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>اليونسيون | منصة المواضيع والمصحح الذكي - المدرس محمد اليونس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+<style>
+:root{
+  --p:#5b1363;--p2:#3d0944;--p3:#9b4dca;
+  --t:#149e93;--t2:#0d7e75;--t3:#2dd4bf;
+  --amber:#d97706;--coral:#ea580c;
+  --grad:linear-gradient(135deg,#5b1363 0%,#149e93 100%);
+  --grad-h:linear-gradient(125deg,#3a0741 0%,#5b1363 46%,#6d1b68 70%,#149e93 100%);
+  --grad-soft:linear-gradient(135deg,rgba(91,19,99,.10) 0%,rgba(20,158,147,.10) 100%);
+  --ok:#10b981;--bad:#e11d48;--gold:#f59e0b;
+  --rad:20px;--rad-sm:14px;
+  --f-ar:'Cairo','Tajawal','Noto Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-en:'Plus Jakarta Sans','Inter','Segoe UI',Roboto,system-ui,sans-serif;
+  --fs-body:14.5px;--fs-en:15.5px;
+}
+[data-font="sm"]{--fs-body:13px;--fs-en:14px}
+[data-font="lg"]{--fs-body:16.5px;--fs-en:17.5px}
+[data-theme="light"]{
+  color-scheme:light;--bg:#f4f2f8;--bg2:#eae6f3;--card:#ffffff;--card2:#faf8fe;
+  --text:#181024;--text2:#3d3152;--muted:#766b8a;--border:#e5dff0;
+  --border2:rgba(20,158,147,.38);--shadow:0 6px 20px rgba(46,12,56,.06);
+  --glow:0 8px 22px rgba(91,19,99,.22);--nav:rgba(255,255,255,.97);
+}
+[data-theme="dark"]{
+  color-scheme:dark;--bg:#0c0712;--bg2:#160e22;--card:#1b1228;--card2:#241836;
+  --text:#f7f4fc;--text2:#d8cee8;--muted:#9b8eb0;--border:rgba(180,130,210,.16);
+  --border2:rgba(45,212,191,.30);--shadow:0 12px 28px rgba(0,0,0,.42);
+  --glow:0 8px 24px rgba(91,19,99,.38);--nav:rgba(16,10,24,.96);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%}
+body{
+  font-family:var(--f-ar);background:var(--bg);color:var(--text);
+  padding-bottom:92px;line-height:1.55;transition:background .25s,color .25s;
+  overflow-x:hidden;font-feature-settings:'tnum' 1;-webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit;outline:none;color:inherit}
+svg{display:block;flex-shrink:0}
+.en{font-family:var(--f-en);direction:ltr;unicode-bidi:isolate}
+
+
+/* Confetti & Toast */
+#confettiCanvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:9999}
+.toast{
+  position:fixed;top:64px;left:50%;transform:translateX(-50%) translateY(-18px);
+  background:var(--grad-h);color:#fff;padding:9px 18px;border-radius:999px;
+  font-size:12px;font-weight:800;box-shadow:0 10px 26px rgba(0,0,0,.28);
+  opacity:0;pointer-events:none;transition:all .24s;z-index:99;
+  white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+
+/* Sticky Topbar (Matches Reference Screenshot) */
+.topbar{
+  position:sticky;top:0;z-index:50;background:var(--nav);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);padding:10px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.logo{
+  width:40px;height:40px;border-radius:13px;background:var(--grad);
+  display:flex;align-items:center;justify-content:center;color:#fff;
+  box-shadow:var(--glow);flex-shrink:0;
+}
+.brand-txt{min-width:0}
+.brand h1{font-size:16.5px;font-weight:900;color:var(--p);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+[data-theme="dark"] .brand h1{color:#f3d5f7}
+.brand span{font-size:11px;font-weight:700;color:var(--muted);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top-acts{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.icon-btn{
+  width:36px;height:36px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card);color:var(--text2);display:flex;align-items:center;
+  justify-content:center;cursor:pointer;transition:transform .12s,border-color .2s,background .2s;flex-shrink:0;
+}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn.on{color:var(--gold);border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.12)}
+
+
+/* Layout & Views */
+.wrap{max-width:680px;margin:0 auto;padding:14px 13px 20px}
+.view{display:none}
+.view.active{display:block;animation:fadeUp .22s ease}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+
+.panel{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--rad);padding:15px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+
+
+/* Stream Switcher Pills */
+.stream-seg{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  background:var(--card);border:1px solid var(--border);padding:5px;
+  border-radius:16px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.sseg-btn{
+  border:none;border-radius:12px;padding:9px 8px;background:transparent;
+  color:var(--muted);font-size:12.5px;font-weight:800;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:1px;transition:all .18s;
+}
+.sseg-btn small{font-size:10px;font-weight:700;opacity:.88}
+.sseg-btn.active{background:var(--grad);color:#fff;box-shadow:var(--glow)}
+
+
+/* Hero Card with Progress Ring (Exact Reference Style) */
+.hero{
+  background:var(--grad-h);color:#fff;border:none;position:relative;overflow:hidden;
+  padding:18px 16px;border-radius:22px;box-shadow:0 12px 26px rgba(58,7,65,.22);margin-bottom:13px;
+}
+.hero::after{
+  content:'';position:absolute;bottom:-55px;right:-25px;width:160px;height:160px;
+  border-radius:50%;background:rgba(20,158,147,.24);pointer-events:none;
+}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;position:relative;z-index:1}
+.hero-txt{min-width:0;flex:1}
+.hero-txt small{font-size:11.5px;opacity:.92;font-weight:700;display:block}
+.hero-txt h2{font-size:19px;font-weight:900;line-height:1.25;margin:2px 0 6px}
+.hero-chip{
+  display:inline-flex;align-items:center;gap:5px;
+  background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.24);
+  padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;
+}
+.ring-box{position:relative;width:72px;height:72px;flex-shrink:0}
+.ring-box svg{width:72px;height:72px;transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.22);stroke-width:7}
+.ring-fg{fill:none;stroke:#fff;stroke-width:7;stroke-linecap:round;transition:stroke-dashoffset .5s ease}
+.ring-val{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;font-family:var(--f-en);
+  font-weight:800;font-size:14.5px;line-height:1;
+}
+.ring-val span{font-family:var(--f-ar);font-size:9.5px;opacity:.92;margin-top:2px;font-weight:700}
+
+
+.hero-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:14px;position:relative;z-index:1}
+.hstat{
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.20);
+  border-radius:13px;padding:8px 4px;text-align:center;
+}
+.hstat b{display:block;font-family:var(--f-en);font-size:18px;font-weight:800;line-height:1.2}
+.hstat small{font-size:10.5px;opacity:.94;font-weight:700;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* Buttons */
+.btn{
+  border:none;border-radius:var(--rad-sm);padding:11px 13px;font-weight:800;
+  font-size:13px;cursor:pointer;display:inline-flex;align-items:center;
+  justify-content:center;gap:6px;transition:transform .12s,opacity .2s,background .2s;min-width:0;
+}
+.btn:active{transform:scale(.96)}
+.btn-full{width:100%}
+.btn-white{background:#ffffff;color:var(--p);box-shadow:0 6px 16px rgba(0,0,0,.14);position:relative;z-index:1;font-size:13.5px}
+.btn-grad{background:var(--grad);color:#fff;box-shadow:var(--glow)}
+.btn-soft{background:var(--card2);color:var(--text);border:1px solid var(--border)}
+.btn-teal{background:rgba(20,158,147,.13);color:var(--t2);border:1px solid var(--border2)}
+[data-theme="dark"] .btn-teal{color:var(--t3)}
+.btn-danger{background:rgba(225,29,72,.10);color:var(--bad);border:1px solid rgba(225,29,72,.28)}
+.btn-sm{padding:8px 10px;font-size:11.5px;border-radius:11px}
+
+
+/* Quick Action Cards (Exact Reference Grid) */
+.quick-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:12px}
+.qmini{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:12px;cursor:pointer;display:flex;align-items:center;gap:10px;
+  box-shadow:var(--shadow);min-width:0;transition:transform .14s;
+}
+.qmini:active{transform:scale(.97)}
+.qmini-ico{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;flex-shrink:0}
+.qmini-txt{min-width:0;flex:1}
+.qmini b{display:block;font-size:12.5px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.qmini small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+
+/* Stage / Feature Tiles */
+.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:10px}
+.rdot{
+  padding:12px 6px;border-radius:14px;font-size:12px;font-weight:800;
+  border:1.5px solid var(--border);background:var(--card2);color:var(--text2);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+  cursor:pointer;transition:transform .12s;text-align:center;
+}
+.rdot:active{transform:scale(.96)}
+.rdot small{font-size:10px;font-weight:700;opacity:.85}
+.rdot.cur{background:var(--grad);border-color:transparent;color:#fff;box-shadow:var(--glow)}
+
+
+/* Filter Pills & Search */
+.filter-pills{display:flex;gap:6px;overflow-x:auto;padding-bottom:5px;margin-bottom:10px;scrollbar-width:none}
+.filter-pills::-webkit-scrollbar{display:none}
+.fp-chip{
+  border:1.5px solid var(--border);background:var(--card);color:var(--text2);
+  padding:7px 13px;border-radius:999px;font-size:12px;font-weight:800;
+  cursor:pointer;white-space:nowrap;flex-shrink:0;transition:all .15s;
+}
+.fp-chip.active{background:var(--grad);color:#fff;border-color:transparent;box-shadow:var(--glow)}
+
+
+.search-wrap{position:relative;margin-bottom:10px}
+.field{
+  width:100%;background:var(--card);border:1.5px solid var(--border);
+  color:var(--text);padding:10px 12px;border-radius:13px;font-size:13px;font-weight:700;
+}
+.field:focus{border-color:var(--p)}
+.search-wrap .field{padding-right:36px}
+.search-ico{position:absolute;right:11px;top:50%;transform:translateY(-50%);color:var(--p);pointer-events:none}
+
+
+.sel-wrap{position:relative;margin-bottom:10px}
+.sel-styled{
+  width:100%;appearance:none;-webkit-appearance:none;background:var(--card2);
+  border:1.5px solid var(--border);color:var(--p);padding:10px 12px 10px 32px;
+  border-radius:13px;font-size:12.5px;font-weight:800;cursor:pointer;
+}
+[data-theme="dark"] .sel-styled{color:#f0cef5}
+.sel-styled:focus{border-color:var(--p)}
+.sel-ico{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--p);pointer-events:none}
+
+
+/* Topics Cards */
+.sec-divider{
+  display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:900;
+  color:var(--p);margin:14px 0 8px;
+}
+[data-theme="dark"] .sec-divider{color:#e9b3f0}
+.sec-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+
+
+.topic-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:17px;
+  padding:12px 13px;margin-bottom:9px;display:flex;align-items:center;gap:11px;
+  box-shadow:var(--shadow);cursor:pointer;transition:transform .14s,border-color .2s;
+}
+.topic-card:active{transform:scale(.98)}
+.topic-card.mastered{border-color:var(--ok);background:linear-gradient(180deg,rgba(16,185,129,.05),var(--card))}
+.t-badge{
+  width:38px;height:38px;border-radius:12px;color:#fff;font-family:var(--f-en);
+  font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.t-c0{background:var(--p)}
+.t-c1{background:var(--t)}
+.t-c2{background:var(--coral)}
+.t-c3{background:var(--amber)}
+.t-body{flex:1;min-width:0}
+.t-title{font-family:var(--f-en);font-size:13.5px;font-weight:800;color:var(--text);direction:ltr;text-align:left;line-height:1.35;margin-bottom:4px}
+.t-meta{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted);font-weight:700}
+.tag{
+  background:var(--grad-soft);color:var(--p);border:1px solid var(--border);
+  padding:2px 9px;border-radius:999px;font-size:10.5px;font-weight:800;
+}
+[data-theme="dark"] .tag{color:#f0cef5}
+.tag.ok{background:rgba(16,185,129,.14);color:#059669;border-color:rgba(16,185,129,.3)}
+[data-theme="dark"] .tag.ok{color:#34d399}
+
+
+/* Topic Detail Workspace */
+.sub-seg{
+  display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;
+  background:var(--card);border:1px solid var(--border);padding:4px;
+  border-radius:14px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.sub-btn{
+  border:none;border-radius:10px;padding:8px 3px;background:transparent;
+  color:var(--muted);font-size:11px;font-weight:800;cursor:pointer;transition:all .16s;
+}
+.sub-btn.active{background:var(--grad);color:#fff}
+
+
+.vocab-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(min-width:540px){.vocab-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.vcard{
+  background:var(--card);border:1px solid var(--border);border-radius:14px;
+  padding:10px;text-align:center;box-shadow:var(--shadow);cursor:pointer;
+}
+.vcard:active{transform:scale(.96)}
+.vcard b{display:block;font-family:var(--f-en);font-size:13.5px;font-weight:800;color:var(--p);margin-bottom:3px}
+[data-theme="dark"] .vcard b{color:#e9b3f0}
+.vcard span{display:block;font-size:12px;font-weight:700;color:var(--text2)}
+
+
+.sent-card{
+  background:var(--card);border:1px solid var(--border);border-radius:16px;
+  padding:13px;margin-bottom:9px;box-shadow:var(--shadow);
+}
+.sent-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:7px}
+.sent-num{
+  width:25px;height:25px;border-radius:8px;background:var(--grad-soft);
+  color:var(--p);font-family:var(--f-en);font-weight:800;font-size:12px;
+  display:flex;align-items:center;justify-content:center;
+}
+[data-theme="dark"] .sent-num{color:#e9b3f0}
+.sent-en{font-family:var(--f-en);font-size:var(--fs-en);font-weight:700;direction:ltr;text-align:left;line-height:1.65;margin-bottom:7px}
+.sent-ar{font-size:var(--fs-body);color:var(--text2);padding-top:7px;border-top:1px dashed var(--border);font-weight:600}
+.mask-w{
+  display:inline-block;background:var(--card2);color:transparent;
+  border-bottom:2px dashed var(--p);border-radius:6px;padding:0 5px;margin:0 2px;cursor:pointer;
+}
+.mask-w.rev{background:rgba(16,185,129,.14);color:#059669;border-bottom-color:var(--ok)}
+[data-theme="dark"] .mask-w.rev{color:#34d399}
+
+
+.game-item{
+  background:var(--card2);border:1.5px solid var(--border);border-radius:12px;
+  padding:10px 12px;margin-bottom:7px;font-family:var(--f-en);font-size:13px;
+  font-weight:700;direction:ltr;text-align:left;cursor:pointer;
+}
+.game-item.correct{border-color:var(--ok);background:rgba(16,185,129,.12)}
+.game-item.wrong{border-color:var(--bad);background:rgba(225,29,72,.12)}
+
+
+/* AI Essay Box & Meter */
+textarea.essay-box{
+  width:100%;min-height:145px;background:var(--card2);border:1.5px solid var(--border);
+  border-radius:14px;padding:12px;font-family:var(--f-en);font-size:var(--fs-en);
+  direction:ltr;text-align:left;line-height:1.65;resize:vertical;margin-bottom:10px;
+}
+textarea.essay-box:focus{border-color:var(--p)}
+.bar{height:7px;background:var(--bg2);border-radius:99px;overflow:hidden;margin:6px 0 11px}
+.bar>i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .3s ease}
+
+
+.cam-actions{
+  display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:11px;
+}
+.cam-btn{
+  border:1.5px dashed var(--p);background:var(--grad-soft);border-radius:14px;
+  padding:11px 8px;text-align:center;cursor:pointer;
+  font-size:12px;font-weight:800;color:var(--p);
+  display:flex;align-items:center;justify-content:center;gap:6px;
+  transition:transform .12s,background .2s;
+}
+.cam-btn:active{transform:scale(.97)}
+.cam-btn.cam-primary{
+  border-style:solid;border-color:var(--border2);
+  background:rgba(20,158,147,.13);color:var(--t2);
+}
+[data-theme="dark"] .cam-btn{color:#f0cef5}
+[data-theme="dark"] .cam-btn.cam-primary{color:var(--t3)}
+.hidden-file-inp{
+  position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;opacity:0;pointer-events:none;
+}
+.cam-drop{
+  border:1.5px dashed var(--p);background:var(--grad-soft);border-radius:14px;
+  padding:11px;text-align:center;cursor:pointer;margin-bottom:11px;
+  font-size:12px;font-weight:800;color:var(--p);display:block;
+}
+[data-theme="dark"] .cam-drop{color:#f0cef5}
+.img-prev{position:relative;margin-bottom:11px;border-radius:14px;overflow:hidden;border:1px solid var(--border)}
+.img-prev img{width:100%;max-height:200px;object-fit:cover;display:block}
+.img-del{
+  position:absolute;top:8px;left:8px;width:28px;height:28px;border-radius:999px;
+  border:none;background:var(--bad);color:#fff;font-weight:900;cursor:pointer;
+}
+
+
+.ocr-note{
+  font-size:12px;font-weight:800;color:var(--t2);margin:-4px 0 10px;
+  background:rgba(20,158,147,.10);border:1px solid var(--border2);
+  border-radius:12px;padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+[data-theme="dark"] .ocr-note{color:var(--t3);background:rgba(45,212,191,.09)}
+.guide-card{
+  background:var(--card);border:1.5px solid var(--border2);border-radius:18px;
+  padding:13px 14px;margin-bottom:12px;box-shadow:var(--shadow);
+}
+.guide-head{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;cursor:pointer;
+}
+.guide-title{
+  font-size:13px;font-weight:900;color:var(--p);
+  display:flex;align-items:center;gap:6px;
+}
+[data-theme="dark"] .guide-title{color:#e9b3f0}
+.guide-en-box{
+  margin-top:10px;padding-top:10px;border-top:1px dashed var(--border);
+  direction:ltr;text-align:left;font-family:var(--f-en);
+}
+.guide-en-list{
+  list-style:none;display:grid;gap:7px;font-size:12.5px;font-weight:600;color:var(--text2);line-height:1.55;
+}
+.guide-en-list li{
+  background:var(--card2);border:1px solid var(--border);border-radius:11px;padding:8px 10px;
+}
+.guide-en-list li b{color:var(--p);font-weight:800}
+[data-theme="dark"] .guide-en-list li b{color:#e9b3f0}
+.para-sample{
+  margin-top:9px;background:var(--grad-soft);border:1px solid var(--border2);
+  border-radius:12px;padding:10px 12px;font-family:var(--f-en);font-size:12px;color:var(--text);line-height:1.65;
+}
+.para-sample .ps-title{text-align:center;font-weight:800;text-decoration:underline;margin-bottom:4px;color:var(--p)}
+[data-theme="dark"] .para-sample .ps-title{color:#f0cef5}
+.para-sample .ps-body{text-indent:24px}
+
+/* Collapsible Smart Listen & Memorize Accordion */
+.listen-panel{
+  background:var(--card);border:1.5px solid var(--border2);
+  border-radius:var(--rad);padding:14px 15px;margin-bottom:12px;box-shadow:var(--shadow);
+  transition:border-color .2s;
+}
+.listen-acc-head{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;
+  user-select:none;
+}
+.listen-acc-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.listen-acc-ico{
+  width:42px;height:42px;border-radius:13px;background:var(--grad);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0;
+  box-shadow:var(--glow);
+}
+.listen-acc-title h3{font-size:14.5px;font-weight:900;color:var(--text);margin:0;line-height:1.25}
+.listen-acc-title span{font-size:11px;font-weight:700;color:var(--muted);display:block;margin-top:2px}
+.listen-chevron{
+  font-size:13px;font-weight:900;color:var(--p);transition:transform .22s ease;display:inline-block;
+}
+[data-theme="dark"] .listen-chevron{color:#e9b3f0}
+.listen-panel.open .listen-chevron{transform:rotate(180deg)}
+.listen-body-wrap{
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--border);
+  animation:fadeUp .2s ease;
+}
+.listen-controls-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px;
+}
+@media(max-width:440px){.listen-controls-grid{grid-template-columns:1fr}}
+.listen-box{
+  background:var(--card2);border:1.5px solid var(--border2);border-radius:16px;
+  padding:11px;margin-top:8px;max-height:360px;overflow-y:auto;
+}
+.listen-step-banner{
+  background:var(--grad-soft);border:1px solid var(--border);border-radius:12px;
+  padding:9px 11px;font-size:12px;font-weight:800;color:var(--p);margin-bottom:9px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+}
+[data-theme="dark"] .listen-step-banner{color:#f0cef5}
+.countdown-pill{
+  background:var(--grad);color:#fff;padding:2px 10px;border-radius:999px;
+  font-family:var(--f-en);font-size:11.5px;font-weight:800;
+}
+.listen-line{
+  padding:8px 10px;border-radius:11px;border:1px solid var(--border);
+  background:var(--card);margin-bottom:7px;transition:background .2s,border-color .2s;
+}
+.listen-line.active-play{
+  background:rgba(20,158,147,.14);border-color:var(--t);box-shadow:0 3px 10px rgba(20,158,147,.14);
+}
+.listen-line.done-play{
+  border-color:rgba(16,185,129,.4);
+}
+.listen-en-masked{
+  background:var(--card2);color:transparent;border:1.5px dashed var(--p);
+  border-radius:8px;padding:4px 8px;cursor:pointer;user-select:none;position:relative;
+}
+.listen-en-masked::after{
+  content:"👁 اضغط لإظهار النص الإنكليزي والتحقق";
+  color:var(--p);font-family:var(--f-ar);font-size:11.5px;font-weight:800;
+  direction:rtl;display:block;text-align:center;
+}
+[data-theme="dark"] .listen-en-masked::after{color:#e9b3f0}
+.listen-en-masked.revealed{
+  background:transparent;color:var(--text);border-color:transparent;padding:0;
+}
+.listen-en-masked.revealed::after{content:none}
+
+.confirm-backdrop{
+  position:fixed;inset:0;background:rgba(7,4,12,.62);
+  -webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);
+  z-index:200;display:flex;align-items:center;justify-content:center;padding:16px;
+}
+.confirm-modal{
+  width:100%;max-width:380px;background:var(--card);border:1.5px solid var(--border2);
+  border-radius:20px;padding:18px;box-shadow:0 18px 40px rgba(0,0,0,.45);
+  animation:fadeUp .18s ease;
+}
+.confirm-modal h4{font-size:15.5px;font-weight:900;margin-bottom:6px;color:var(--text)}
+.confirm-modal p{font-size:12.5px;font-weight:700;color:var(--text2);margin-bottom:14px;line-height:1.6}
+.ai-res{
+  margin-top:12px;background:var(--card2);border:1.5px solid var(--border2);
+  border-radius:16px;padding:14px;white-space:pre-line;font-size:var(--fs-body);line-height:1.75;
+}
+
+
+/* Exam Simulator HUD & Golden Links */
+.hud-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;
+  background:var(--card2);border:1.5px solid var(--border2);
+  border-radius:16px;padding:10px 6px;margin-bottom:11px;text-align:center;
+}
+.hud-cell small{display:block;font-size:10.5px;color:var(--muted);font-weight:800}
+.hud-cell b{display:block;font-family:var(--f-en);font-size:17px;font-weight:800;color:var(--p)}
+[data-theme="dark"] .hud-cell b{color:#e9b3f0}
+
+
+.gl-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:460px){.gl-grid{grid-template-columns:1fr}}
+.gl-card{
+  background:var(--card2);border:1px solid var(--border);border-radius:14px;
+  padding:10px;display:flex;flex-direction:column;justify-content:space-between;gap:7px;
+}
+.gl-en{font-family:var(--f-en);font-size:13.5px;font-weight:800;color:var(--p);direction:ltr}
+[data-theme="dark"] .gl-en{color:#e9b3f0}
+.gl-ar{font-size:12px;font-weight:700;color:var(--text)}
+.gl-ex{font-family:var(--f-en);font-size:11px;color:var(--muted);direction:ltr;text-align:left}
+
+
+/* History Cards */
+.hist-card{
+  background:var(--card);border:1.5px solid var(--border);border-radius:18px;
+  padding:14px;margin-bottom:10px;box-shadow:var(--shadow);
+}
+.hist-body{
+  background:var(--card2);border:1px solid var(--border);border-radius:12px;
+  padding:10px;margin:8px 0;font-size:12.5px;white-space:pre-line;
+  max-height:135px;overflow:hidden;line-height:1.7;
+}
+.hist-body.open{max-height:none}
+
+
+/* Bottom Navigation (Exact Reference Style - 5 Tabs) */
+.bnav{
+  position:fixed;bottom:0;left:0;right:0;z-index:60;background:var(--nav);
+  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));padding:6px 4px 10px;
+}
+.nav-item{
+  border:none;background:transparent;color:var(--muted);
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  font-size:10.5px;font-weight:700;cursor:pointer;padding:4px 2px;
+}
+.nav-item.active{color:var(--p);font-weight:900}
+[data-theme="dark"] .nav-item.active{color:#e9b3f0}
+.nav-item.active .nav-ico{
+  background:rgba(91,19,99,.10);color:var(--p);border-color:rgba(91,19,99,.22);
+}
+[data-theme="dark"] .nav-item.active .nav-ico{
+  background:rgba(155,77,202,.18);color:#e9b3f0;border-color:rgba(155,77,202,.32);
+}
+.nav-ico{
+  width:36px;height:27px;border-radius:10px;display:flex;
+  align-items:center;justify-content:center;border:1px solid transparent;
+}
+.view-hidden{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="confettiCanvas"></canvas>
+<div class="toast" id="toast"></div>
+
+
+<!-- Topbar -->
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+    </div>
+    <div class="brand-txt">
+      <h1>اليونسيون</h1>
+      <span id="subBrand">الفرع العلمي • العلامة من 50</span>
+    </div>
+  </div>
+  <div class="top-acts">
+    <button class="icon-btn" id="btnFontToggle" onclick="cycleFont()" title="حجم الخط">ع</button>
+    <button class="icon-btn" id="btnSoundToggle" onclick="toggleSound()" title="الأصوات"></button>
+    <button class="icon-btn" id="btnTheme" onclick="toggleTheme()" title="المظهر"></button>
+  </div>
+</header>
+
+
+<main class="wrap">
+  <!-- 1) الواجهة الرئيسية (اليوم / لوحة التفوق) -->
+  <section class="view active" id="v-home">
+    <div class="stream-seg">
+      <button class="sseg-btn active" id="segSci" onclick="setStream('science')">
+        <span>الفرع العلمي</span>
+        <small>24 موضوع • العلامة من 50</small>
+      </button>
+      <button class="sseg-btn" id="segLit" onclick="setStream('arts')">
+        <span>الفرع الأدبي</span>
+        <small>24 موضوع • العلامة من 60</small>
+      </button>
+    </div>
+
+    <div class="hero">
+      <div class="hero-top">
+        <div class="hero-txt">
+          <small>منصة المواضيع والمصحح الذكي — المدرس محمد اليونس</small>
+          <h2 id="heroTitle">أنجزت 0 من 24 موضوع</h2>
+          <div class="hero-chip" id="heroChip">العلامة العظمى: 50 درجة</div>
+        </div>
+        <div class="ring-box">
+          <svg viewBox="0 0 80 80">
+            <circle class="ring-bg" cx="40" cy="40" r="33"></circle>
+            <circle class="ring-fg" id="ringCircle" cx="40" cy="40" r="33" stroke-dasharray="207.3" stroke-dashoffset="207.3"></circle>
+          </svg>
+          <div class="ring-val"><b id="ringPct">0%</b><span>إتقان</span></div>
+        </div>
+      </div>
+
+      <div class="hero-stats">
+        <div class="hstat"><b id="stMaster">0</b><small>متقنة</small></div>
+        <div class="hstat"><b id="stStudy">0</b><small>قيد الحفظ</small></div>
+        <div class="hstat"><b id="stHist">0</b><small>تصحيحاتي</small></div>
+      </div>
+
+      <button class="btn btn-white btn-full" onclick="goTab('topics')">استعراض مواضيع المنهاج (24 موضوع)</button>
+    </div>
+
+    <!-- أدوات التفوق السريعة (كما هي دون تكرار) -->
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+        <span style="font-size:13.5px;font-weight:900">أدوات التفوق السريعة</span>
+        <span style="font-size:11px;font-weight:800;color:var(--muted)">اختر الأداة</span>
+      </div>
+      <div class="stage-grid">
+        <button class="rdot cur" onclick="goTab('grader')">
+          <span>المصحح الذكي</span>
+          <small>تصحيح حر ومنهاج</small>
+        </button>
+        <button class="rdot" onclick="goTab('exam')">
+          <span>محاكي الامتحان</span>
+          <small>عدّاد + روابط</small>
+        </button>
+        <button class="rdot" onclick="goTab('history')">
+          <span>سجل التصحيح</span>
+          <small>مراجعة ومشاركة</small>
+        </button>
+      </div>
+    </div>
+
+    <!-- قسم الحفظ بالاستماع الذكي (مطوي افتراضياً ويفتح عند الضغط) -->
+    <div class="listen-panel" id="listenMemorizePanel">
+      <div class="listen-acc-head" onclick="toggleListenAccordion()">
+        <div class="listen-acc-left">
+          <div class="listen-acc-ico">🎧</div>
+          <div class="listen-acc-title">
+            <h3>الحفظ بالاستماع الذكي</h3>
+            <span id="listenSubHint">اضغط لفتح المدرب السماعي التراكمي (حفظ بالأذن فقط)</span>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          <span class="tag" id="listenStatusBadge">اضغط للفتح</span>
+          <span class="listen-chevron">▼</span>
+        </div>
+      </div>
+
+      <div class="listen-body-wrap view-hidden" id="listenBodyWrap">
+        <label style="display:block;font-size:11.5px;font-weight:800;color:var(--muted);margin-bottom:4px">1. اختر الموضوع الذي تريد حفظه سماعياً:</label>
+        <div class="sel-wrap" style="margin-bottom:8px">
+          <select class="sel-styled" id="listenTopicSel" onchange="onSelectListenTopic()"></select>
+          <span class="sel-ico">▼</span>
+        </div>
+
+        <div class="listen-controls-grid">
+          <div>
+            <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:3px">أسلوب الحفظ:</label>
+            <select class="sel-styled" id="listenModeSel" onchange="onSelectListenTopic()" style="margin-bottom:0">
+              <option value="cumulative">تراكمي ذكي (جملة ← 5 ث ← التالية ← ربط)</option>
+              <option value="repeat2">تكرار كل جملة مرتين + 5 ثوانٍ</option>
+              <option value="shadow">تسميع ذاتي (ترجمة ← 5 ث ← نطق للتحقق)</option>
+            </select>
+          </div>
+          <div>
+            <label style="display:block;font-size:11px;font-weight:800;color:var(--muted);margin-bottom:3px">سرعة النطق:</label>
+            <button type="button" class="btn btn-teal btn-sm" style="width:100%;height:39px" onclick="toggleListenSpeed()" id="btnListenSpeed">🐢 سرعة عادية (1.0x)</button>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0">
+          <button type="button" class="btn btn-grad btn-sm" id="btnListenStart" onclick="startOrPauseListen()">▶ ابدأ الحفظ</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btnListenRepeatStep" onclick="repeatCurrentListenStep()" disabled>🔁 إعادة الخطوة</button>
+          <button type="button" class="btn btn-soft btn-sm" id="btnListenSkipWait" onclick="skipListenWait()" disabled>⏭ تخطي الانتظار</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="stopListenDrill()">■ إنهاء</button>
+        </div>
+
+        <div style="margin-bottom:8px">
+          <button type="button" class="btn btn-soft btn-sm" style="width:100%" id="btnListenBlind" onclick="toggleListenBlind()">🙈 وضع اختبار الأذن: إخفاء النص الإنكليزي أثناء الاستماع</button>
+        </div>
+
+        <div class="bar"><i id="listenBarFill" style="width:0%"></i></div>
+
+        <div class="listen-step-banner">
+          <span id="listenStepBanner">اختر الموضوع واضغط (ابدأ الحفظ) ليبدأ التدرج الصوتي التلقائي.</span>
+          <span class="countdown-pill view-hidden" id="listenCountdownPill">5s</span>
+        </div>
+
+        <div class="listen-box" id="listenLinesBox"></div>
+      </div>
+    </div>
+
+    <!-- قاعدة كتابة المقال الامتحاني -->
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+        <span style="font-size:13.5px;font-weight:900">📌 قاعدة كتابة المقال الامتحاني</span>
+        <span class="tag">المدرس محمد اليونس</span>
+      </div>
+      <ul class="guide-list">
+        <li>ترك فراغ في بداية السطر الأول للمقال، وكتابة عنوان واضح للموضوع.</li>
+        <li>كتابة الجمل وراء بعضها بسلاسة في فقرة المقال دون طف سطر بين الجمل.</li>
+        <li>الالتزام بالوحدات المشتركة (1، 2، 5، 6، 9، 10) وتجنب الجمل الشقية والسببية المحذوفة.</li>
+      </ul>
+    </div>
+  </section>
+
+
+  <!-- 2) قسم المواضيع (القائمة + مساحة العمل + المصحح المدمج) -->
+  <section class="view" id="v-topics">
+    <div id="topicsListWrap">
+      <div class="search-wrap">
+        <span class="search-ico"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></span>
+        <input class="field" id="searchInput" placeholder="ابحث عن موضوع بالإنكليزية أو العربية..." oninput="renderTopics()">
+      </div>
+
+
+      <div class="filter-pills" id="filterPills">
+        <button class="fp-chip active" onclick="setFilter('all', this)">الكل (24)</button>
+        <button class="fp-chip" onclick="setFilter('sb', this)">الكتاب الأول (SB)</button>
+        <button class="fp-chip" onclick="setFilter('wb', this)">الكتاب الثاني (WB)</button>
+        <button class="fp-chip" onclick="setFilter('fav', this)">المفضلة ★</button>
+        <button class="fp-chip" onclick="setFilter('todo', this)">غير منجز</button>
+      </div>
+
+
+            <div class="guide-card">
+        <div class="guide-head" onclick="toggleParaGuide()">
+          <div class="guide-title">
+            <span>✍️ How to Write a Good English Paragraph — قواعد كتابة الفقرة</span>
+          </div>
+          <span class="tag" id="paraGuideTag">إخفاء ▲</span>
+        </div>
+
+        <div class="guide-en-box" id="paraGuideBody">
+          <ul class="guide-en-list">
+            <li><b>1. Title (العنوان):</b> Write a clear, short title at the top center and capitalize the main words.</li>
+            <li><b>2. Indentation (ترك فراغ أول سطر):</b> Leave a blank space (indent) at the beginning of the <b>first line only</b>.</li>
+            <li><b>3. One Continuous Paragraph (كتابة الجمل وراء بعضها دون طف سطر):</b> Write all sentences one after another in <b>one unified block</b>. Do <b>NOT</b> put each sentence on a separate line!</li>
+            <li><b>4. Topic Sentence (الجملة الافتتاحية):</b> Start with a strong opening sentence that introduces the main idea clearly.</li>
+            <li><b>5. Supporting Sentences (الجمل الداعمة):</b> Add 3–5 simple, accurate sentences giving reasons, facts, or examples.</li>
+            <li><b>6. Linking Words (أدوات الربط):</b> Connect your ideas smoothly using <i>First, In addition, For example, However, Therefore</i>.</li>
+            <li><b>7. Capitalization & Punctuation (الترقيم):</b> Begin every sentence with a <b>Capital Letter</b> and end it with a <b>Full Stop (.)</b>.</li>
+            <li><b>8. Concluding Sentence & Length (الخاتمة والطول):</b> End with a brief summary or opinion (<i>In my opinion, ...</i>) and write around <b>80 words</b>.</li>
+          </ul>
+
+          <div class="para-sample">
+            <div class="ps-title">Protecting the Environment</div>
+            <div class="ps-body">
+              Protecting our environment is essential for a healthy life. First, we should plant more trees and keep our streets clean. In addition, using cloth bags instead of plastic reduces pollution. In my opinion, small daily habits can save our planet for future generations.
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="topicsContainer"></div>
+    </div>
+
+
+    <!-- مساحة عمل الموضوع المختار -->
+    <div id="topicDetailWrap" class="view-hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px">
+        <button class="btn btn-soft btn-sm" onclick="closeTopicDetail()">← العودة للمواضيع</button>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-teal btn-sm" onclick="markTopicMastered()">✓ تمييز كمتقن</button>
+          <button class="icon-btn" id="btnDetailFav" onclick="toggleCurrentFav()"></button>
+        </div>
+      </div>
+
+
+      <div class="panel">
+        <span class="tag" id="tdBookTag">SB • موضوع 1</span>
+        <h3 class="en" id="tdTitle" style="font-size:15px;font-weight:800;margin-top:7px;text-align:left"></h3>
+      </div>
+
+
+      <div class="sub-seg" id="tdSubSeg">
+        <button class="sub-btn active" data-sub="vocab" onclick="switchTopicSub('vocab')">المفردات</button>
+        <button class="sub-btn" data-sub="study" onclick="switchTopicSub('study')">الحفظ والصوت</button>
+        <button class="sub-btn" data-sub="game" onclick="switchTopicSub('game')">لعبة الترتيب</button>
+        <button class="sub-btn" data-sub="ai" onclick="switchTopicSub('ai')">المصحح الذكي</button>
+      </div>
+
+
+      <!-- 1. المفردات -->
+      <div id="td-vocab">
+        <div class="vocab-grid" id="tdVocabGrid"></div>
+      </div>
+
+
+      <!-- 2. الحفظ والصوت -->
+      <div id="td-study" class="view-hidden">
+        <div class="panel">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px">
+            <button class="btn btn-grad btn-sm" onclick="speakFullTopic(1.0)">▶ نطق كامل MP3</button>
+            <button class="btn btn-teal btn-sm" onclick="speakFullTopic(0.75)">🐢 بطيء 0.75x</button>
+            <button class="btn btn-danger btn-sm" onclick="stopSpeak()">■ إيقاف</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center" id="hideSeg">
+            <span style="font-size:11.5px;font-weight:800;color:var(--muted)">الإخفاء:</span>
+            <button class="fp-chip active" onclick="setHideLevel(0, this)">كامل</button>
+            <button class="fp-chip" onclick="setHideLevel(25, this)">25%</button>
+            <button class="fp-chip" onclick="setHideLevel(50, this)">50%</button>
+            <button class="fp-chip" onclick="setHideLevel(100, this)">100%</button>
+          </div>
+        </div>
+        <div id="tdSentences"></div>
+      </div>
+
+
+      <!-- 3. لعبة الترتيب -->
+      <div id="td-game" class="view-hidden">
+        <div class="panel">
+          <div style="font-size:12px;font-weight:900;color:var(--p);margin-bottom:7px">1. ترتيبك للموضوع (اضغط لإعادة الجملة):</div>
+          <div id="gameTarget"></div>
+        </div>
+        <div class="panel">
+          <div style="font-size:12px;font-weight:900;color:var(--t2);margin-bottom:7px">2. الجمل المبعثرة (اضغط بالترتيب الصحيح):</div>
+          <div id="gamePool"></div>
+        </div>
+        <div style="display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:8px">
+          <button class="btn btn-grad" onclick="checkGameOrder()">تحقق من الترتيب ✓</button>
+          <button class="btn btn-soft" onclick="initGame()">إعادة خلط</button>
+        </div>
+        <div id="gameFb" style="text-align:center;font-size:12.5px;font-weight:800"></div>
+      </div>
+
+
+      <!-- 4. المصحح الذكي المدمج داخل المواضيع -->
+      <div id="td-ai" class="view-hidden">
+        <div class="panel">
+          <label style="display:block;font-size:12px;font-weight:800;margin-bottom:5px">عنوان الموضوع</label>
+          <input class="field en" id="tdAiTitle" style="margin-bottom:9px">
+
+
+          <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;margin-bottom:4px">
+            <span>اكتب موضوعك (حوالي 80 كلمة):</span>
+            <span id="tdWcLbl" style="color:var(--t2)">0 / 80 كلمة</span>
+          </div>
+          <textarea class="essay-box" id="tdAiEssay" placeholder="Write your essay here..." oninput="updateMeter('tdAiEssay','tdWcLbl','tdBarFill')"></textarea>
+          <div class="bar"><i id="tdBarFill" style="width:0%"></i></div>
+
+
+          <div class="cam-actions">
+            <button type="button" class="cam-btn cam-primary" onclick="$('tdCameraInp').click()">
+              📷 تصوير الورقة بالكاميرا
+            </button>
+            <button type="button" class="cam-btn" onclick="$('tdGalleryInp').click()">
+              🖼️ رفع من الاستوديو
+            </button>
+            <input type="file" id="tdCameraInp" class="hidden-file-inp" accept="image/*" capture="environment" onchange="onPickImg(event,'topic')">
+            <input type="file" id="tdGalleryInp" class="hidden-file-inp" accept="image/*" onchange="onPickImg(event,'topic')">
+          </div>
+          <div class="ocr-note view-hidden" id="tdOcrNote"></div>
+          <div class="img-prev view-hidden" id="tdImgBox">
+            <img id="tdImgPrev" src="" alt="">
+            <button class="img-del" onclick="clearImg('topic')">×</button>
+          </div>
+
+
+          <button class="btn btn-grad btn-full" onclick="runAI('grade','topic')">✨ صحّح موضوعي الآن</button>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+            <button class="btn btn-teal btn-sm" onclick="runAI('models','topic')">📝 نماذج + ترجمة</button>
+            <button class="btn btn-soft btn-sm" onclick="runAI('ideas','topic')">💡 أفكار قبل الكتابة</button>
+          </div>
+          <div class="ai-res view-hidden" id="tdAiRes"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 3) قسم المصحح الذكي المستقل (واجهة رئيسية) -->
+  <section class="view" id="v-grader">
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="font-size:15.5px;font-weight:900">المصحح الذكي المستقل</h3>
+        <span class="tag" id="sgMaxTag">العلامة من 50</span>
+      </div>
+
+
+      <label style="display:block;font-size:12px;font-weight:800;margin-bottom:5px">اختر موضوعاً جاهزاً للتدرب عليه (اختياري)</label>
+      <div class="sel-wrap">
+        <select class="sel-styled" id="sgPresetSel" onchange="applyPreset('sgPresetSel','sgTitle')"></select>
+        <span class="sel-ico">▼</span>
+      </div>
+
+
+      <label style="display:block;font-size:12px;font-weight:800;margin-bottom:5px">عنوان الموضوع (أو اكتب عنواناً حراً من عندك)</label>
+      <input class="field en" id="sgTitle" placeholder="Enter topic title..." style="margin-bottom:10px">
+
+
+      <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;margin-bottom:4px">
+        <span>نص الموضوع بالإنكليزية:</span>
+        <span id="sgWcLbl" style="color:var(--t2)">0 / 80 كلمة</span>
+      </div>
+      <textarea class="essay-box" id="sgEssay" placeholder="Write your essay here..." oninput="updateMeter('sgEssay','sgWcLbl','sgBarFill')"></textarea>
+      <div class="bar"><i id="sgBarFill" style="width:0%"></i></div>
+
+
+      <div class="cam-actions">
+        <button type="button" class="cam-btn cam-primary" onclick="$('sgCameraInp').click()">
+          📷 تصوير الورقة بالكاميرا
+        </button>
+        <button type="button" class="cam-btn" onclick="$('sgGalleryInp').click()">
+          🖼️ رفع من الاستوديو
+        </button>
+        <input type="file" id="sgCameraInp" class="hidden-file-inp" accept="image/*" capture="environment" onchange="onPickImg(event,'standalone')">
+        <input type="file" id="sgGalleryInp" class="hidden-file-inp" accept="image/*" onchange="onPickImg(event,'standalone')">
+      </div>
+      <div class="ocr-note view-hidden" id="sgOcrNote"></div>
+      <div class="img-prev view-hidden" id="sgImgBox">
+        <img id="sgImgPrev" src="" alt="">
+        <button class="img-del" onclick="clearImg('standalone')">×</button>
+      </div>
+
+
+      <button class="btn btn-grad btn-full" onclick="runAI('grade','standalone')">✨ تصحيح الموضوع وإظهار العلامة</button>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px">
+        <button class="btn btn-teal btn-sm" onclick="runAI('models','standalone')">📝 نماذج + ترجمة</button>
+        <button class="btn btn-soft btn-sm" onclick="runAI('ideas','standalone')">💡 أفكار قبل الكتابة</button>
+      </div>
+
+
+      <div class="ai-res view-hidden" id="sgRes"></div>
+    </div>
+  </section>
+
+
+  <!-- 4) قسم محاكي الامتحان (العدّاد + المصحح + الروابط الذهبية) -->
+  <section class="view" id="v-exam">
+    <div class="panel">
+      <div class="hud-grid">
+        <div class="hud-cell"><small>الوقت المتبقي</small><b id="simTimeDisp">30:00</b></div>
+        <div class="hud-cell"><small>عدد الكلمات</small><b id="simWcDisp">0 / 80</b></div>
+        <div class="hud-cell"><small>العلامة العظمى</small><b id="simMaxDisp">50</b></div>
+      </div>
+
+
+      <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:11px">
+        <span style="font-size:11.5px;font-weight:800;color:var(--muted)">المدة:</span>
+        <button class="fp-chip" onclick="setSimMins(20,this)">20 د</button>
+        <button class="fp-chip active" onclick="setSimMins(30,this)">30 د</button>
+        <button class="fp-chip" onclick="setSimMins(45,this)">45 د</button>
+        <button class="btn btn-grad btn-sm" id="btnSimToggle" onclick="toggleSimTimer()">بدء العدّاد</button>
+        <button class="btn btn-soft btn-sm" onclick="resetSimTimer()">إعادة</button>
+      </div>
+
+
+      <label style="display:block;font-size:12px;font-weight:800;margin-bottom:5px">اختر موضوعاً للامتحان أو اكتب عنواناً حراً</label>
+      <div class="sel-wrap">
+        <select class="sel-styled" id="simPresetSel" onchange="applyPreset('simPresetSel','simTitle')"></select>
+        <span class="sel-ico">▼</span>
+      </div>
+      <input class="field en" id="simTitle" placeholder="Exam topic title..." style="margin-bottom:10px">
+
+
+      <textarea class="essay-box" id="simEssay" placeholder="Write your exam essay here..." oninput="updateSimMeter()"></textarea>
+      <div class="bar"><i id="simBarFill" style="width:0%"></i></div>
+
+
+      <div class="cam-actions">
+        <button type="button" class="cam-btn cam-primary" onclick="$('simCameraInp').click()">
+          📷 تصوير الورقة بالكاميرا
+        </button>
+        <button type="button" class="cam-btn" onclick="$('simGalleryInp').click()">
+          🖼️ رفع من الاستوديو
+        </button>
+        <input type="file" id="simCameraInp" class="hidden-file-inp" accept="image/*" capture="environment" onchange="onPickImg(event,'sim')">
+        <input type="file" id="simGalleryInp" class="hidden-file-inp" accept="image/*" onchange="onPickImg(event,'sim')">
+      </div>
+      <div class="ocr-note view-hidden" id="simOcrNote"></div>
+      <div class="img-prev view-hidden" id="simImgBox">
+        <img id="simImgPrev" src="" alt="">
+        <button class="img-del" onclick="clearImg('sim')">×</button>
+      </div>
+
+
+      <button class="btn btn-grad btn-full" onclick="runAI('grade','sim')">✨ إنهاء وتصحيح الورقة الامتحانية</button>
+      <div class="ai-res view-hidden" id="simRes"></div>
+    </div>
+
+
+    <!-- مكتبة الروابط الذهبية المكثّرة والمصنّفة -->
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h3 style="font-size:14px;font-weight:900">مكتبة الروابط الذهبية</h3>
+        <span style="font-size:11px;font-weight:800;color:var(--muted)">اضغط لإدراجها في موضوعك</span>
+      </div>
+      <div class="filter-pills" id="glCatPills"></div>
+      <div class="gl-grid" id="glGrid"></div>
+    </div>
+  </section>
+
+
+  <!-- 5) قسم سجل التصحيح الكبير القابل للمشاركة -->
+  <section class="view" id="v-history">
+    <div class="panel" style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <div>
+        <h3 style="font-size:15px;font-weight:900">سجل التصحيح والتدريب</h3>
+        <span id="histCountLbl" style="font-size:11.5px;color:var(--muted);font-weight:700">0 عملية محفوظة</span>
+      </div>
+      <button class="btn btn-danger btn-sm" onclick="clearAllHistory()">مسح السجل</button>
+    </div>
+    <div id="histList"></div>
+  </section>
+</main>
+
+
+<!-- شريط التنقل السفلي الخماسي (مطابق للصورة تماماً) -->
+<nav class="bnav">
+  <button class="nav-item active" id="nav-home" onclick="goTab('home')">
+    <div class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg></div>
+    الرئيسية
+  </button>
+  <button class="nav-item" id="nav-topics" onclick="goTab('topics')">
+    <div class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg></div>
+    المواضيع
+  </button>
+  <button class="nav-item" id="nav-grader" onclick="goTab('grader')">
+    <div class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 20h9"></path><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg></div>
+    المصحح الذكي
+  </button>
+  <button class="nav-item" id="nav-exam" onclick="goTab('exam')">
+    <div class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg></div>
+    المحاكي
+  </button>
+  <button class="nav-item" id="nav-history" onclick="goTab('history')">
+    <div class="nav-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg></div>
+    السجل
+  </button>
+</nav>
+
+<!-- نافذة تأكيد الحذف -->
+<div class="confirm-backdrop view-hidden" id="confirmBackdrop" onclick="if(event.target===this)closeConfirmModal(false)">
+  <div class="confirm-modal">
+    <h4 id="confirmTitle">تأكيد الحذف</h4>
+    <p id="confirmMsg">هل أنت متأكد من إتمام عملية الحذف؟</p>
+    <div style="display:flex;gap:8px;justify-content:flex-end">
+      <button class="btn btn-soft btn-sm" onclick="closeConfirmModal(false)">إلغاء</button>
+      <button class="btn btn-danger btn-sm" id="btnConfirmYes" onclick="closeConfirmModal(true)">نعم، احذف</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const WORKER_URL = "https://englush.alywnsm724.workers.dev";
+const STORAGE_KEY = "alyounes_bac_design_v2026";
+
+
+const SCIENCE_TOPICS = [
+  {
+    id: "s1", book: "sb", num: 1,
+    title: "A job you want after graduation.",
+    vocab: [
+      ["graduation", "تخرج"], ["university", "جامعة"], ["work as", "يعمل كـ"],
+      ["dentist", "طبيب أسنان"], ["chose", "اختار"], ["job", "وظيفة"],
+      ["because", "لأن"], ["stop", "يوقف"], ["pain", "ألم"],
+      ["help", "يساعد"], ["smile", "يبتسم"], ["confidence", "ثقة"],
+      ["studying", "دراسة"], ["dentistry", "طب الأسنان"], ["takes", "يستغرق"],
+      ["years", "سنوات"], ["hard work", "عمل جاد"], ["calming", "تهدئة"],
+      ["scared", "خائف"], ["patients", "مرضى"], ["always", "دائماً"],
+      ["easy", "سهل"], ["still", "مع ذلك"], ["ready", "مستعد"],
+      ["practice", "يتدرب"], ["stay calm", "يبقى هادئاً"], ["steady hands", "أيد ثابتة"],
+      ["skills", "مهارات"], ["kind heart", "قلب طيب"], ["pride", "فخر"]
+    ],
+    sentences: [
+      ["My name is Younes, and after university, I want to work as a dentist.", "اسمي يونس، وبعد الجامعة، أريد أن أعمل طبيب أسنان."],
+      ["I chose this job because I want to stop people's pain and help them smile with confidence.", "اخترت هذه الوظيفة لأنني أريد إيقاف آلام الناس ومساعدتهم على الابتسام بثقة."],
+      ["Studying dentistry takes years of hard work, and calming scared patients is not always easy.", "دراسة طب الأسنان تستغرق سنوات من العمل الجاد، وتهدئة المرضى الخائفين ليست سهلة دائماً."],
+      ["Still, I am ready to practice every day and stay calm at work.", "ومع ذلك، أنا مستعد للتدرب كل يوم والبقاء هادئاً في العمل."],
+      ["A good dentist needs steady hands, good skills, and a kind heart.", "الطبيب الجيد يحتاج إلى أيد ثابتة ومهارات جيدة وقلب طيب."],
+      ["For me, doing a useful job brings pride and a happy future.", "بالنسبة لي، القيام بوظيفة مفيدة يجلب الفخر ومستقبلاً سعيداً."]
+    ]
+  },
+  {
+    id: "s2", book: "sb", num: 2,
+    title: "A personal experience in which you failed but then you could achieve your target.",
+    vocab: [
+      ["experience", "تجربة"], ["failed", "فشل"], ["achieve", "يحقق"],
+      ["target", "هدف"], ["joined", "انضم / شارك"], ["robotics", "روبوتات"],
+      ["contest", "مسابقة"], ["small", "صغير"], ["machine", "آلة / جهاز"],
+      ["stopped", "توقف"], ["stage", "مسرح"], ["lost", "خسر"],
+      ["prize", "جائزة"], ["felt", "شعر"], ["sad", "حزين"],
+      ["in front of", "أمام"], ["everyone", "الجميع"], ["trying", "المحاولة"],
+      ["forever", "للأبد"], ["however", "لكن"], ["mistake", "خطأ"],
+      ["try again", "يحاول مجدداً"], ["spent", "قضى"], ["testing", "اختبار"],
+      ["wires", "أسلاك"], ["fixing", "إصلاح"], ["broken parts", "قطع معطلة"],
+      ["smoothly", "بسلاسة"], ["won", "فاز"], ["failure", "فشل"]
+    ],
+    sentences: [
+      ["Two years ago, I joined a school robotics contest, but my small machine stopped working on stage.", "قبل عامين شاركت في مسابقة روبوتات مدرسية، لكن جهازي الصغير توقف عن العمل على المسرح."],
+      ["I lost the prize and felt very sad in front of everyone.", "خسرت الجائزة وشعرت بحزن شديد أمام الجميع."],
+      ["For a few days, I wanted to stop trying forever.", "لبضعة أيام، أردت التوقف عن المحاولة للأبد."],
+      ["However, my brother Younes told me to find the mistake and try again.", "لكن أخي يونس أخبرني أن أبحث عن الخطأ وأحاول مجدداً."],
+      ["I spent weeks testing the wires and fixing the broken parts.", "قضيت أسابيع في اختبار الأسلاك وإصلاح القطع المعطلة."],
+      ["The next year, my robot worked smoothly and won first place.", "في العام التالي، عمل الروبوت بسلاسة وفاز بالمركز الأول."],
+      ["That taught me that failure helps us learn.", "علمني ذلك أن الفشل يساعدنا على التعلم."]
+    ]
+  },
+  {
+    id: "s3", book: "sb", num: 3,
+    title: "Healthcare in Syria nowadays.",
+    vocab: [
+      ["healthcare", "رعاية صحية"], ["nowadays", "في الوقت الحالي"], ["vital", "أساسي / حيوي"],
+      ["daily life", "حياة يومية"], ["family", "عائلة"], ["medical", "طبي"],
+      ["universities", "جامعات"], ["graduate", "تخرج"], ["thousands", "آلاف"],
+      ["skilled", "ماهرون"], ["pharmacists", "صيادلة"], ["areas", "مناطق"],
+      ["mobile teams", "فرق جوالة"], ["visit", "يزور"], ["remote", "بعيد / ناء"],
+      ["villages", "قرى"], ["free", "مجاني"], ["checkups", "فحوصات"],
+      ["vaccines", "لقاحات"], ["local", "محلي"], ["pharmacies", "صيدليات"],
+      ["provide", "يوفر"], ["medicine", "دواء"], ["campaigns", "حملات"],
+      ["avoid", "يتجنب"], ["seasonal", "موسمي"], ["illnesses", "أمراض"],
+      ["joint efforts", "جهود مشتركة"], ["community", "مجتمع"], ["cared for", "مرعي جيداً"]
+    ],
+    sentences: [
+      ["Healthcare in Syria is a vital part of daily life for every family.", "الرعاية الصحية في سورية جزء أساسي من الحياة اليومية لكل عائلة."],
+      ["Today, medical universities graduate thousands of skilled young doctors and pharmacists every year.", "اليوم، تخرج كليات الطب آلاف الأطباء والصيادلة الشباب المهرة كل عام."],
+      ["In many areas, mobile medical teams visit remote villages to give free checkups and vaccines to children.", "وفي العديد من المناطق، تزور الفرق الطبية الجوالة القرى البعيدة لتقديم الفحوصات واللقاحات المجانية للأطفال."],
+      ["Local pharmacies also stay open late to provide medicine whenever people need it.", "كما تبقى الصيدليات المحلية مفتوحة حتى وقت متأخر لتوفير الدواء كلما احتاجه الناس."],
+      ["Health campaigns teach families how to avoid seasonal illnesses.", "وتعلم الحملات الصحية العائلات كيفية تجنب الأمراض الموسمية."],
+      ["In my opinion, these joint efforts keep our community strong, safe, and well cared for.", "برأيي، هذه الجهود المشتركة تبقي مجتمعنا قوياً وآمناً وتوفر له رعاية جيدة."]
+    ]
+  },
+  {
+    id: "s4", book: "sb", num: 4,
+    title: "The role of engineering in the modern world.",
+    vocab: [
+      ["role", "دور"], ["engineering", "الهندسة"], ["modern", "حديث"],
+      ["touches", "يلمس / يمس"], ["almost", "تقريباً"], ["smart phones", "هواتف ذكية"],
+      ["tall towers", "أبراج عالية"], ["cities", "مدن"], ["engineers", "مهندسون"],
+      ["turn into", "يحوّل إلى"], ["creative", "إبداعي"], ["ideas", "أفكار"],
+      ["real things", "أشياء حقيقية"], ["design", "يصمم"], ["safe", "آمن"],
+      ["tunnels", "أنفاق"], ["mountains", "جبال"], ["fast trains", "قطارات سريعة"],
+      ["create", "يبتكر"], ["solar power", "طاقة شمسية"], ["systems", "أنظمة"],
+      ["without", "بدون"], ["heating", "تدفئة"], ["cooling", "تبريد"],
+      ["strong roofs", "أسقف قوية"], ["simply put", "ببساطة"], ["solves", "يحل"],
+      ["problems", "مشاكل"], ["faster", "أسرع"], ["comfortable", "مريح"]
+    ],
+    sentences: [
+      ["Engineering touches almost every part of our modern life.", "تلمس الهندسة كل جانب تقريباً من حياتنا الحديثة."],
+      ["From the smart phones in our hands to the tall towers in our cities, engineers turn creative ideas into real things.", "من الهواتف الذكية في أيدينا إلى الأبراج العالية في مدننا، يحوّل المهندسون الأفكار الإبداعية إلى أشياء حقيقية."],
+      ["They design safe tunnels through mountains, build fast trains, and create clean solar power systems.", "فهم يصممون أنفاقاً آمنة عبر الجبال، ويبنون قطارات سريعة، ويبتكرون أنظمة طاقة شمسية نظيفة."],
+      ["Without engineers, modern homes would not have safe heating, cooling, or strong roofs.", "وبدون المهندسين، لن تحظى المنازل الحديثة بتدفئة آمنة أو تبريد أو أسقف قوية."],
+      ["Simply put, engineering solves hard daily problems and makes life around the world much easier, faster, and more comfortable for everyone.", "ببساطة، تحل الهندسة المشاكل اليومية الصعبة وتجعل الحياة حول العالم أسهل وأسرع وأكثر راحة للجميع."]
+    ]
+  },
+  {
+    id: "s5", book: "sb", num: 5,
+    title: "A person's rights and duties in society.",
+    vocab: [
+      ["citizen", "مواطن"], ["society", "مجتمع"], ["clear", "واضح"],
+      ["rights", "حقوق"], ["important", "مهم"], ["duties", "واجبات"],
+      ["safe home", "منزل آمن"], ["earn", "يكسب"], ["fair wage", "أجر عادل"],
+      ["enjoy", "يستمتع"], ["clean parks", "حدائق نظيفة"], ["share", "يشارك"],
+      ["without fear", "دون خوف"], ["same time", "الوقت نفسه"], ["telling", "قول"],
+      ["truth", "الصدق"], ["caring for", "رعاية"], ["elderly", "مسنون"],
+      ["neighbors", "جيران"], ["paying", "دفع"], ["bills", "فواتير"],
+      ["honestly", "بأمانة"], ["keeping", "حفظ / إبقاء"], ["streets", "شوارع"],
+      ["ask for", "يطالب بـ"], ["ignore", "يتجاهل"], ["part", "دور"],
+      ["trust", "يثق"], ["each other", "بعضهم البعض"], ["peace", "سلام"]
+    ],
+    sentences: [
+      ["Every citizen in society has clear rights and important duties.", "لكل مواطن في المجتمع حقوق واضحة وواجبات مهمة."],
+      ["People have the right to live in a safe home, earn a fair wage, enjoy clean parks, and share their ideas without fear.", "للناس الحق في العيش في منزل آمن، وكسب أجر عادل، والاستمتاع بحدائق نظيفة، ومشاركة أفكارهم دون خوف."],
+      ["At the same time, they have duties like telling the truth, caring for elderly neighbors, paying their bills honestly, and keeping their streets clean.", "وفي الوقت نفسه، عليهم واجبات مثل قول الصدق، ورعاية الجيران المسنين، ودفع فواتيرهم بأمانة، والحفاظ على نظافة شوارعهم."],
+      ["You cannot ask for your rights if you ignore your duties.", "لا يمكنك المطالبة بحقوقك إذا تجاهلت واجباتك."],
+      ["When everyone does their part, people trust each other and live in peace.", "وعندما يؤدي الجميع دورهم، يثق الناس ببعضهم البعض ويعيشون بسلام."]
+    ]
+  },
+  {
+    id: "s6", book: "sb", num: 6,
+    title: "Write an article to your school magazine about students' rights and duties at school.",
+    vocab: [
+      ["article", "مقالة"], ["magazine", "مجلة"], ["second home", "بيت ثان"],
+      ["fair rules", "قواعد عادلة"], ["calm", "هادئ"], ["happy", "سعيد"],
+      ["student", "طالب"], ["quiet room", "صف هادئ"], ["library", "مكتبة"],
+      ["science labs", "مخابر علوم"], ["questions", "أسئلة"], ["freely", "بحرية"],
+      ["fair marks", "علامات عادلة"], ["in return", "بالمقابل"], ["simple", "بسيط"],
+      ["follow", "يتبع"], ["arrive early", "يصل مبكراً"], ["desks", "مقاعد"],
+      ["clean", "نظيف"], ["bring", "يحضر"], ["books", "كتب"],
+      ["younger", "أصغر سناً"], ["when needed", "عند الحاجة"], ["listening", "الاستماع"],
+      ["carefully", "بعناية"], ["lessons", "دروس"], ["matters", "يهم / مهم"],
+      ["meet", "يلتقي"], ["wonderful", "رائع"], ["learn", "يتعلم"]
+    ],
+    sentences: [
+      ["School is our second home, and fair rules keep it calm and happy.", "المدرسة هي بيتنا الثاني، والقواعد العادلة تبقيها هادئة وسعيدة."],
+      ["Every student has the right to sit in a quiet room, use the library and science labs, ask questions freely, and get fair marks.", "لكل طالب الحق في الجلوس في صف هادئ، واستخدام المكتبة ومخابر العلوم، وطرح الأسئلة بحرية، والحصول على علامات عادلة."],
+      ["In return, students have simple duties to follow.", "وبالمقابل، على الطلاب واجبات بسيطة يجب اتباعها."],
+      ["They should arrive early, keep their desks clean, bring their books, and help younger students when needed.", "يجب أن يصلوا مبكراً، ويحافظوا على نظافة مقاعدهم، ويحضروا كتبهم، ويساعدوا الطلاب الأصغر سناً عند الحاجة."],
+      ["Listening carefully during lessons also matters a lot.", "كما أن الاستماع بعناية أثناء الدروس أمر مهم جداً."],
+      ["When rights and duties meet, school becomes a wonderful place to learn.", "عندما تلتقي الحقوق بالواجبات، تصبح المدرسة مكاناً رائعاً للتعلم."]
+    ]
+  },
+  {
+    id: "s7", book: "sb", num: 7,
+    title: "Write a paragraph about environmental health.",
+    vocab: [
+      ["environmental", "بيئي"], ["health", "صحة"], ["closely", "بشكل وثيق"],
+      ["linked", "مرتبط"], ["nature", "الطبيعة"], ["around us", "من حولنا"],
+      ["neighborhoods", "أحياء"], ["green", "أخضر"], ["breathe", "يتنفس"],
+      ["fresh air", "هواء نقي"], ["sadly", "للأسف"], ["plastic bags", "أكياس بلاستيكية"],
+      ["wasted", "مهدر"], ["electricity", "كهرباء"], ["heavy traffic", "ازدحام مروري"],
+      ["slowly", "ببطء"], ["harm", "يضر"], ["earth", "الأرض"],
+      ["bodies", "أجسام"], ["fix", "يصلح"], ["habits", "عادات"],
+      ["walking", "المشي"], ["short trips", "مسافات قصيرة"], ["cloth bags", "أكياس قماشية"],
+      ["planting", "زراعة"], ["trees", "أشجار"], ["sorting", "فرز"],
+      ["rubbish", "قمامة"], ["protect", "يحمي"], ["years to come", "سنوات قادمة"]
+    ],
+    sentences: [
+      ["Our health is closely linked to the nature around us.", "ترتبط صحتنا ارتباطاً وثيقاً بالطبيعة من حولنا."],
+      ["When our neighborhoods are green and clean, people breathe fresh air and feel much better.", "عندما تكون أحياؤنا خضراء ونظيفة، يتنفس الناس هواء نقياً ويشعرون بتحسن كبير."],
+      ["Sadly, plastic bags, wasted electricity, and heavy traffic slowly harm our earth and our bodies.", "للأسف، الأكياس البلاستيكية، وإهدار الكهرباء، والازدحام المروري الكثيف تضر بأرضنا وأجسامنا ببطء."],
+      ["We can fix this through simple daily habits.", "يمكننا إصلاح ذلك عبر عادات يومية بسيطة."],
+      ["Walking for short trips, using cloth bags, planting trees near our homes, and sorting rubbish help nature stay clean.", "فالمشي للمسافات القصيرة، واستخدام الأكياس القماشية، وزراعة الأشجار قرب منازلنا، وفرز القمامة تساعد الطبيعة على البقاء نظيفة."],
+      ["In my opinion, small green habits today protect our health for years to come.", "برأيي، العادات البيئية الصغيرة اليوم تحمي صحتنا لسنوات قادمة."]
+    ]
+  },
+  {
+    id: "s8", book: "sb", num: 8,
+    title: "Many people look for medical advice on the internet before they visit their doctor. Do you think this is a good idea? Why?",
+    vocab: [
+      ["checking", "التحقق / البحث"], ["internet", "الإنترنت"], ["medical advice", "نصيحة طبية"],
+      ["before", "قبل"], ["seeing", "رؤية / زيارة"], ["clear sides", "جانبان واضحان"],
+      ["on one hand", "من ناحية"], ["reading", "قراءة"], ["trusted", "موثوق"],
+      ["articles", "مقالات"], ["fast", "سريع"], ["free", "مجاني"],
+      ["prepare", "يحضر"], ["questions", "أسئلة"], ["clinic visit", "زيارة العيادة"],
+      ["on the other hand", "من ناحية أخرى"], ["person", "شخص"], ["different", "مختلف"],
+      ["age", "عمر"], ["health history", "تاريخ صحي"], ["taking", "تناول / أخذ"],
+      ["medicine", "دواء"], ["based on", "بناءً على"], ["website", "موقع إلكتروني"],
+      ["risky", "خطير"], ["opinion", "رأي"], ["general ideas", "أفكار عامة"],
+      ["real doctor", "طبيب حقيقي"], ["safe", "آمن"], ["medical care", "رعاية طبية"]
+    ],
+    sentences: [
+      ["Checking the internet for medical advice before seeing a doctor has two clear sides.", "للبحث في الإنترنت عن نصيحة طبية قبل رؤية الطبيب جانبان واضحان."],
+      ["On one hand, reading trusted health articles is fast and free, and it helps people prepare good questions for their clinic visit.", "من ناحية، قراءة المقالات الصحية الموثوقة سريعة ومجانية، وتساعد الناس على تحضير أسئلة جيدة لزيارة العيادة."],
+      ["On the other hand, every person has a different age and health history, so taking medicine based on a website can be very risky.", "ومن ناحية أخرى، لكل شخص عمر وتاريخ صحي مختلف، لذا فإن تناول الدواء بناءً على موقع إلكتروني قد يكون خطيراً جداً."],
+      ["In my opinion, reading online is fine for general ideas, but only a real doctor can give safe medical care.", "برأيي، القراءة عبر الإنترنت جيدة للأفكار العامة، لكن الطبيب الحقيقي وحده يستطيع تقديم رعاية طبية آمنة."]
+    ]
+  },
+  {
+    id: "s9", book: "sb", num: 9,
+    title: "Write a paragraph about the effects of the food on our brains and bodies.",
+    vocab: [
+      ["effects", "تأثيرات"], ["brains", "أدمغة"], ["think of", "فكر في"],
+      ["body", "جسم"], ["machine", "آلة"], ["fuel", "وقود"],
+      ["eating", "تناول"], ["natural foods", "أطعمة طبيعية"], ["eggs", "بيض"],
+      ["nuts", "مكسرات"], ["olive oil", "زيت زيتون"], ["green salads", "سلطات خضراء"],
+      ["mind", "ذهن / عقل"], ["sharp", "متيقظ / حاد"], ["muscles", "عضلات"],
+      ["strong", "قوي"], ["all day", "طوال اليوم"], ["lifts mood", "يحسن المزاج"],
+      ["sleep deeply", "ينام بعمق"], ["at night", "ليلاً"], ["fried snacks", "وجبات مقلية"],
+      ["sweets", "حلويات"], ["sugary sodas", "مشروبات غازية"], ["slow", "بطيء"],
+      ["lazy", "كسول"], ["upset", "منزعج"], ["choosing", "اختيار"],
+      ["healthy plate", "طبق صحي"], ["meal", "وجبة"], ["active life", "حياة نشيطة"]
+    ],
+    sentences: [
+      ["Think of your body as a machine and food as its fuel.", "فكر في جسمك كآلة والطعام كوقود لها."],
+      ["Eating natural foods like eggs, nuts, olive oil, and green salads keeps your mind sharp and your muscles strong all day.", "تناول الأطعمة الطبيعية مثل البيض، والمكسرات، وزيت الزيتون، والسلطات الخضراء يبقي ذهنك متيقظاً وعضلاتك قوية طوال اليوم."],
+      ["Good food also lifts your mood and helps you sleep deeply at night.", "كما أن الطعام الجيد يحسن مزاجك ويساعدك على النوم بعمق ليلاً."],
+      ["On the other hand, fried snacks, sweets, and sugary sodas make you feel slow, lazy, and upset.", "ومن ناحية أخرى، الوجبات المقلية والحلويات والمشروبات الغازية السكرية تجعلك تشعر بالبطء والكسل والانزعاج."],
+      ["In my opinion, choosing a healthy plate at every meal is the best secret to an active life.", "برأيي، اختيار طبق صحي في كل وجبة هو أفضل سر لحياة نشيطة."]
+    ]
+  },
+  {
+    id: "s10", book: "sb", num: 10,
+    title: "Write an article about what it takes to be a good citizen in your community.",
+    vocab: [
+      ["true love", "حب حقيقي"], ["country", "وطن / بلد"], ["shows", "يظهر"],
+      ["daily acts", "أفعال يومية"], ["loud words", "كلمات عالية"], ["good citizen", "مواطن صالح"],
+      ["cares about", "يهتم بـ"], ["neighbors", "جيران"], ["waiting for", "انتظار"],
+      ["reward", "مكافأة"], ["old person", "شخص مسن"], ["carry", "يحمل"],
+      ["heavy bags", "أكياس ثقيلة"], ["join", "يشارك في"], ["clean-up days", "أيام التنظيف"],
+      ["never", "أبداً"], ["waste", "يهدر"], ["bread", "خبز"],
+      ["drive safely", "يقود بأمان"], ["patiently", "بصبر"], ["lines", "طوابير"],
+      ["speak politely", "يتحدث بأدب"], ["workers", "عمال"], ["strangers", "غرباء"],
+      ["warm smile", "ابتسامة دافئة"], ["neighborhood", "الحي"], ["brighter", "أكثر إشراقاً"],
+      ["habits", "عادات"], ["safer", "أكثر أماناً"], ["happier", "أكثر سعادة"]
+    ],
+    sentences: [
+      ["True love for your country shows in small daily acts, not loud words.", "يظهر الحب الحقيقي لبلدك في الأفعال اليومية الصغيرة، لا في الكلمات العالية."],
+      ["A good citizen cares about neighbors without waiting for a reward.", "المواطن الصالح يهتم بجيرانه دون انتظار مكافأة."],
+      ["They help an old person carry heavy bags, join local clean-up days, and never waste bread or water.", "فهو يساعد شخصاً مسناً في حمل الأكياس الثقيلة، ويشارك في أيام التنظيف المحلية، ولا يهدر الخبز أو الماء أبداً."],
+      ["They also drive safely, wait patiently in lines, and speak politely to workers and strangers.", "كما يقود سيارته بأمان، وينتظر بصبر في الطوابير، ويتحدث بأدب مع العمال والغرباء."],
+      ["Even a warm smile makes the neighborhood brighter.", "حتى الابتسامة الدافئة تجعل الحي أكثر إشراقاً."],
+      ["When each of us chooses these simple habits, our whole community becomes safer and happier.", "عندما يختار كل واحد منا هذه العادات البسيطة، يصبح مجتمعنا كله أكثر أماناً وسعادة."]
+    ]
+  },
+  {
+    id: "s11", book: "sb", num: 11,
+    title: "The Internet could be a very positive step towards education, organisation and participation in a meaningful society.",
+    vocab: [
+      ["positive step", "خطوة إيجابية"], ["education", "تعليم"], ["participation", "مشاركة"],
+      ["powerful", "قوي"], ["bridge", "جسر"], ["learning", "التعلم"],
+      ["building", "بناء"], ["better society", "مجتمع أفضل"], ["watch", "يشاهد"],
+      ["video lessons", "دروس فيديو"], ["check", "يبحث / يتحقق"], ["dictionaries", "قواميس"],
+      ["study groups", "مجموعات دراسة"], ["beyond", "بعيداً عن"], ["organize", "ينظم"],
+      ["charity", "خيري"], ["campaigns", "حملات"], ["plan", "يخطط"],
+      ["tree-planting", "زراعة الأشجار"], ["useful news", "أخبار مفيدة"], ["citizens", "مواطنون"],
+      ["discuss", "يناقش"], ["local problems", "مشاكل محلية"], ["suggest", "يقترح"],
+      ["solutions", "حلول"], ["together", "معاً"], ["wisely", "بحكمة"],
+      ["smarter", "أذكى"], ["active", "نشيط"], ["connected", "مترابط"]
+    ],
+    sentences: [
+      ["Today, the internet is a powerful bridge for learning and building a better society.", "اليوم، يمثل الإنترنت جسراً قوياً للتعلم وبناء مجتمع أفضل."],
+      ["Students use it to watch clear video lessons, check online dictionaries, and join helpful study groups from home.", "يستخدمه الطلاب لمشاهدة دروس فيديو واضحة، والبحث في القواميس الإلكترونية، والانضمام لمجموعات دراسة مفيدة من المنزل."],
+      ["Beyond school, people use the internet to organize local charity campaigns, plan tree-planting days, and share useful news with their neighbors.", "وبعيداً عن المدرسة، يستخدم الناس الإنترنت لتنظيم الحملات الخيرية المحلية، والتخطيط لأيام زراعة الأشجار، ومشاركة الأخبار المفيدة مع جيرانهم."],
+      ["It also lets citizens discuss local problems and suggest smart solutions together.", "كما يتيح للمواطنين مناقشة المشاكل المحلية واقتراح حلول ذكية معاً."],
+      ["When used wisely and honestly, the internet helps build a smarter, more active, and connected community.", "وعند استخدامه بحكمة وأمانة، يساعد الإنترنت في بناء مجتمع أذكى وأكثر نشاطاً وترابطاً."]
+    ]
+  },
+  {
+    id: "s12", book: "sb", num: 12,
+    title: "The different uses of artificial intelligence in our modern life.",
+    vocab: [
+      ["artificial", "اصطناعي"], ["intelligence", "ذكاء"], ["uses", "استخدامات"],
+      ["everyday tools", "أدوات يومية"], ["smart apps", "تطبيقات ذكية"], ["translate", "يترجم"],
+      ["foreign", "أجنبي"], ["languages", "لغات"], ["in seconds", "في ثوان"],
+      ["predict", "يتنبأ"], ["weather", "الطقس"], ["accurately", "بدقة"],
+      ["farms", "مزارع"], ["farmers", "مزارعون"], ["crops", "محاصيل"],
+      ["save water", "يوفر المياه"], ["devices", "أجهزة"], ["control", "يتحكم بـ"],
+      ["lights", "أضواء"], ["electricity", "كهرباء"], ["automatically", "تلقائياً"],
+      ["banks", "بنوك"], ["spot", "يكتشف"], ["fraud", "الاحتيال"],
+      ["money", "أموال"], ["although", "رغم أن"], ["with care", "بحذر"],
+      ["saves time", "يوفر الوقت"], ["parts", "جوانب"], ["easier", "أسهل"]
+    ],
+    sentences: [
+      ["Artificial intelligence is now part of many everyday tools we use.", "أصبح الذكاء الاصطناعي الآن جزءاً من العديد من الأدوات اليومية التي نستخدمها."],
+      ["Smart apps can translate foreign languages in seconds and predict the daily weather accurately.", "تستطيع التطبيقات الذكية ترجمة اللغات الأجنبية في ثوان والتنبؤ بالطقس اليومي بدقة."],
+      ["On farms, AI helps farmers check their crops and save water.", "وفي المزارع، يساعد الذكاء الاصطناعي المزارعين على فحص محاصيلهم وتوفير المياه."],
+      ["In our homes, smart devices control lights and save electricity automatically.", "وفي منازلنا، تتحكم الأجهزة الذكية بالأضواء وتوفر الكهرباء تلقائياً."],
+      ["Banks also use AI to spot fraud and keep people's money safe.", "كما تستخدم البنوك الذكاء الاصطناعي لاكتشاف الاحتيال وحفظ أموال الناس بأمان."],
+      ["Although we must use it with care, artificial intelligence saves time and makes many parts of our modern life much easier.", "ورغم أنه يجب علينا استخدامه بحذر، إلا أنه يوفر الوقت ويجعل جوانب كثيرة من حياتنا الحديثة أسهل بكثير."]
+    ]
+  },
+  {
+    id: "s13", book: "wb", num: 1,
+    title: "A personal experience in which you have made an important decision that changed your life.",
+    vocab: [
+      ["decision", "قرار"], ["changed", "غير"], ["last winter", "الشتاء الماضي"],
+      ["noticed", "لاحظ"], ["staying up", "السهر"], ["late", "متأخر"],
+      ["phone", "هاتف"], ["hurting", "يضر"], ["health", "صحة"],
+      ["grades", "علامات"], ["woke up", "استيقظ"], ["tired", "متعب"],
+      ["focus", "يركز"], ["in class", "في الصف"], ["firm", "حازم"],
+      ["nightly", "ليلي"], ["routine", "روتين"], ["started", "بدأ"],
+      ["leaving", "ترك"], ["another room", "غرفة أخرى"], ["o'clock", "الساعة"],
+      ["short book", "كتاب قصير"], ["before sleep", "قبل النوم"], ["first week", "الأسبوع الأول"],
+      ["hard", "صعب"], ["soon", "سرعان ما"], ["fresh", "نشيط / مرتاح"],
+      ["active", "نشيط"], ["improved", "تحسن"], ["greatly", "بشكل كبير"]
+    ],
+    sentences: [
+      ["Last winter, I noticed that staying up late on my phone was hurting my health and my grades.", "في الشتاء الماضي، لاحظت أن السهر المتأخر على هاتفي يضر بصحتي وعلاماتي."],
+      ["I always woke up tired and could not focus in class.", "كنت أستيقظ دائماً متعباً ولا أستطيع التركيز في الصف."],
+      ["So, I made a firm decision to change my nightly routine.", "لذلك، اتخذت قراراً حازماً بتغيير روتيني الليلي."],
+      ["I started leaving my phone in another room at ten o'clock and reading a short book before sleep.", "بدأت أترك هاتفي في غرفة أخرى عند الساعة العاشرة وأقرأ كتاباً قصيراً قبل النوم."],
+      ["The first week felt hard, but soon I started waking up fresh and active.", "بدا الأسبوع الأول صعباً، لكنني سرعان ما بدأت أستيقظ نشيطاً ومرتاحاً."],
+      ["That simple decision improved my health and school marks greatly.", "ذلك القرار البسيط حسّن صحتي وعلاماتي المدرسية بشكل كبير."]
+    ]
+  },
+  {
+    id: "s14", book: "wb", num: 2,
+    title: "Someone who has influenced you to be the best version.",
+    vocab: [
+      ["uncle", "عم / خال"], ["influenced", "أثر بـ"], ["most", "الأكثر"],
+      ["whenever", "كلما"], ["worried", "قلق"], ["lost", "تائه / ضائع"],
+      ["big tasks", "مهام كبيرة"], ["sat beside", "جلس بجانب"], ["smiled", "ابتسم"],
+      ["kindly", "بلطف"], ["listened", "استمع"], ["judging", "الحكم على"],
+      ["taught", "علّم"], ["break", "يقسم"], ["hard goals", "أهداف صعبة"],
+      ["daily steps", "خطوات يومية"], ["fear", "يخاف"], ["mistakes", "أخطاء"],
+      ["calm words", "كلمات هادئة"], ["honest life", "حياة أمينة"], ["showed", "أظهر / أرى"],
+      ["real strength", "قوة حقيقية"], ["thanks to", "بفضل"], ["constant", "مستمر"],
+      ["support", "دعم"], ["harder", "بجد أكبر"], ["believe in", "يؤمن"],
+      ["myself", "نفسي"], ["follow", "يتبع"], ["wise advice", "نصيحة حكيمة"]
+    ],
+    sentences: [
+      ["My uncle Younes is the person who influenced me the most in my life.", "عمي يونس هو أكثر شخص أثر بي في حياتي."],
+      ["Whenever I felt worried or lost before big tasks, he sat beside me, smiled kindly, and listened without judging.", "كلما شعرت بالقلق أو الضياع قبل المهام الكبيرة، كان يجلس بجانبي، ويبتسم بلطف، ويستمع إلي دون أن يحكم علي."],
+      ["He taught me to break hard goals into small daily steps and never fear making mistakes.", "علمني تقسيم الأهداف الصعبة إلى خطوات يومية صغيرة وألا أخاف أبداً من ارتكاب الأخطاء."],
+      ["His calm words and honest life showed me what real strength means.", "كلماته الهادئة وحياته الأمينة أرتني معنى القوة الحقيقية."],
+      ["Thanks to his constant support, I work harder and believe in myself.", "وبفضل دعمه المستمر، أعمل بجد أكبر وأؤمن بنفسي."],
+      ["I will always follow his wise advice.", "وسأتبع دائماً نصيحته الحكيمة."]
+    ]
+  },
+  {
+    id: "s15", book: "wb", num: 3,
+    title: "A medical invention that has a great impact on medicine nowadays.",
+    vocab: [
+      ["invention", "اختراع"], ["impact", "تأثير"], ["MRI scanner", "رنين مغناطيسي"],
+      ["remarkable", "رائع"], ["changed", "غيّر"], ["healthcare", "رعاية صحية"],
+      ["strong", "قوي"], ["magnets", "مغناطيسات"], ["instead of", "بدلاً من"],
+      ["harmful rays", "أشعة ضارة"], ["clear pictures", "صور واضحة"], ["brain", "دماغ"],
+      ["heart", "قلب"], ["muscles", "عضلات"], ["spot", "يكتشف"],
+      ["hidden", "خفي"], ["illnesses", "أمراض"], ["early", "مبكراً"],
+      ["painful", "مؤلم"], ["surgery", "جراحة"], ["machine", "جهاز"],
+      ["patients", "مرضى"], ["treatment", "علاج"], ["recover", "يتعافى"],
+      ["sooner", "في وقت أقرب"], ["cost", "يكلف"], ["essential", "ضروري"],
+      ["hospitals", "مشاف"], ["save lives", "ينقذ أرواحاً"], ["millions", "ملايين"]
+    ],
+    sentences: [
+      ["The MRI scanner is a remarkable medical invention that changed modern healthcare.", "جهاز التصوير بالرنين المغناطيسي هو اختراع طبي رائع غير الرعاية الصحية الحديثة."],
+      ["Using strong magnets instead of harmful rays, it takes very clear pictures of the brain, heart, and muscles.", "باستخدام مغناطيسات قوية بدلاً من الأشعة الضارة، يلتقط الجهاز صوراً واضحة جداً للدماغ والقلب والعضلات."],
+      ["This helps doctors spot hidden illnesses early without doing painful surgery.", "يساعد هذا الأطباء على اكتشاف الأمراض الخفية مبكراً دون إجراء جراحة مؤلمة."],
+      ["Because of this machine, patients get the right treatment faster and recover sooner.", "وبسبب هذا الجهاز، يحصل المرضى على العلاج الصحيح بشكل أسرع ويتعافون في وقت أقرب."],
+      ["Although MRI machines cost a lot of money to buy, they are essential in modern hospitals and help save millions of lives every year.", "ورغم أن شراء أجهزة الرنين يكلف الكثير من المال، إلا أنها ضرورية في المشافي الحديثة وتساعد في إنقاذ ملايين الأرواح كل عام."]
+    ]
+  },
+  {
+    id: "s16", book: "wb", num: 4,
+    title: "Write a description of a recent engineering project.",
+    vocab: [
+      ["description", "وصف"], ["recent", "حديث"], ["project", "مشروع"],
+      ["building", "بناء"], ["solar power", "طاقة شمسية"], ["station", "محطة"],
+      ["near", "قرب"], ["town", "بلدة"], ["brilliant", "رائع"],
+      ["hundreds", "مئات"], ["large panels", "ألواح كبيرة"], ["turn into", "يحوّل إلى"],
+      ["bright", "ساطع"], ["sunlight", "ضوء الشمس"], ["electricity", "كهرباء"],
+      ["local homes", "منازل محلية"], ["schools", "مدارس"], ["designed", "صمم"],
+      ["carefully", "بعناية"], ["cloudy days", "أيام غائمة"], ["setting up", "تركيب"],
+      ["months", "أشهر"], ["hard work", "عمل شاق"], ["cost", "كلّف"],
+      ["cuts down", "يقلل"], ["air pollution", "تلوث الهواء"], ["saves fuel", "يوفر الوقود"],
+      ["green projects", "مشاريع خضراء"], ["cleaner", "أنظف"], ["future", "مستقبل"]
+    ],
+    sentences: [
+      ["Building a solar power station near our town is a brilliant engineering project.", "بناء محطة للطاقة الشمسية بالقرب من بلدتنا هو مشروع هندسي رائع."],
+      ["It uses hundreds of large panels to turn bright sunlight into clean electricity for local homes and schools.", "تستخدم المحطة مئات الألواح الكبيرة لتحويل ضوء الشمس الساطع إلى كهرباء نظيفة للمنازل والمدارس المحلية."],
+      ["Engineers designed the station carefully so it works well even on cloudy days.", "صمم المهندسون المحطة بعناية لتعمل جيداً حتى في الأيام الغائمة."],
+      ["Setting up the panels took months of hard work and cost a lot of money.", "استغرق تركيب الألواح أشهراً من العمل الشاق وكلّف الكثير من المال."],
+      ["However, the station now cuts down air pollution and saves fuel.", "ومع ذلك، تقلل المحطة الآن من تلوث الهواء وتوفر الوقود."],
+      ["Green projects like this give our town a cleaner future.", "المشاريع الخضراء كهذه تمنح بلدتنا مستقبلاً أنظف."]
+    ]
+  },
+  {
+    id: "s17", book: "wb", num: 5,
+    title: "Advice for people who are going to start a new job.",
+    vocab: [
+      ["advice", "نصيحة"], ["walking into", "دخول"], ["first time", "أول مرة"],
+      ["exciting", "مثير"], ["scary", "مخيف"], ["tip", "نصيحة"],
+      ["carry", "يحمل"], ["notebook", "دفتر صغير"], ["write down", "يدوّن"],
+      ["tasks", "مهام"], ["remember", "يتذكر"], ["coworkers", "زملاء العمل"],
+      ["names", "أسماء"], ["dress", "يرتدي ملابس"], ["neatly", "بترتيب"],
+      ["listen", "يستمع"], ["speak", "يتحدث"], ["check", "يراجع"],
+      ["twice", "مرتين"], ["finishing", "إنهاء"], ["mistake", "خطأ"],
+      ["stay calm", "يبقى هادئاً"], ["admit", "يعترف"], ["honestly", "بأمانة"],
+      ["learn from", "يتعلم من"], ["warm smile", "ابتسامة دافئة"], ["willingness", "رغبة"],
+      ["soon", "قريباً"], ["comfortable", "مرتاح"], ["succeed", "ينجح"]
+    ],
+    sentences: [
+      ["Walking into a new job for the first time feels exciting and a little scary.", "دخول وظيفة جديدة لأول مرة يبدو مثيراً ومخيفاً قليلاً."],
+      ["My first tip is to carry a small notebook to write down new tasks and remember your coworkers' names.", "نصيحتي الأولى هي أن تحمل دفتراً صغيراً لتدوين المهام الجديدة وتذكر أسماء زملائك في العمل."],
+      ["Dress neatly, listen more than you speak, and always check your work twice before finishing.", "ارتد ملابس مرتبة، واستمع أكثر مما تتحدث، وراجع عملك مرتين دائماً قبل إنهائه."],
+      ["If you make a small mistake, stay calm, admit it honestly, and learn from it.", "وإذا ارتكبت خطأً صغيراً، ابق هادئاً، واعترف به بأمانة، وتعلم منه."],
+      ["With a warm smile and a willingness to learn, you will soon feel comfortable and succeed.", "بابتسامة دافئة ورغبة في التعلم، ستشعر قريباً بالراحة وتنجح."]
+    ]
+  },
+  {
+    id: "s18", book: "wb", num: 6,
+    title: "The government efforts in Syria to improve education at schools.",
+    vocab: [
+      ["government", "حكومة"], ["efforts", "جهود"], ["improve", "يحسن"],
+      ["top priority", "أولوية قصوى"], ["prints", "يطبع"], ["textbooks", "كتب مدرسية"],
+      ["millions", "ملايين"], ["updates", "يحدّث"], ["lessons", "دروس"],
+      ["match", "يواكب"], ["modern science", "علوم حديثة"], ["opens", "يفتح"],
+      ["science labs", "مخابر علوم"], ["trains", "يدرب"], ["teachers", "مدرسون"],
+      ["active methods", "أساليب نشطة"], ["offers", "يقدم"], ["scholarships", "منح دراسية"],
+      ["support", "يدعم"], ["top students", "متفوقون"], ["in addition", "بالإضافة لذلك"],
+      ["evening classes", "صفوف مسائية"], ["adults", "الكبار"], ["studies", "دراسة"],
+      ["despite", "رغم"], ["challenges", "تحديات"], ["learners", "متعلمون"],
+      ["talents", "مواهب"], ["prepare", "يستعد"], ["bright future", "مستقبل مشرق"]
+    ],
+    sentences: [
+      ["Education has always been a top priority in Syria.", "لطالما كان التعليم أولوية قصوى في سورية."],
+      ["Today, the government prints free textbooks for millions of students every year and updates school lessons to match modern science.", "اليوم، تطبع الحكومة كتباً مدرسية مجانية لملايين الطلاب كل عام، وتحدّث الدروس المدرسية لتواكب العلوم الحديثة."],
+      ["It also opens new science labs, trains teachers in active methods, and offers scholarships to support top students.", "كما تفتح مخابر علوم جديدة، وتدرّب المدرسين على الأساليب النشطة، وتقدم منحاً دراسية لدعم الطلاب المتفوقين."],
+      ["In addition, evening classes help adults finish their studies and learn new skills.", "وبالإضافة إلى ذلك، تساعد الصفوف المسائية الكبار على إكمال دراستهم وتعلم مهارات جديدة."],
+      ["Despite many challenges, these strong efforts help Syrian learners grow their talents and prepare well for a bright future.", "ورغم التحديات العديدة، تساعد هذه الجهود القوية المتعلمين السوريين على تنمية مواهبهم والاستعداد الجيد لمستقبل مشرق."]
+    ]
+  },
+  {
+    id: "s19", book: "wb", num: 7,
+    title: "What can help you prepare for a career as a nurse?",
+    vocab: [
+      ["preparing", "التحضير"], ["career", "مهنة"], ["nurse", "ممرض"],
+      ["starts", "يبدأ"], ["long before", "قبل وقت طويل"], ["hospital", "مشفى"],
+      ["study", "يدرس"], ["biology", "علم الأحياء"], ["chemistry", "كيمياء"],
+      ["understand", "يفهم"], ["human body", "جسم الإنسان"], ["basic", "أساسي"],
+      ["first-aid", "إسعاف أولي"], ["course", "دورة"], ["great step", "خطوة رائعة"],
+      ["volunteering", "التطوع"], ["local clinics", "عيادات محلية"], ["practice", "يتمرن"],
+      ["teamwork", "عمل جماعي"], ["stay calm", "يبقى هادئاً"], ["during", "أثناء"],
+      ["emergencies", "حالات طوارئ"], ["build", "يبني"], ["physical", "بدني"],
+      ["strength", "قوة"], ["handle", "يتحمل"], ["busy days", "أيام مزدحمة"],
+      ["solid training", "تدريب متين"], ["helpful heart", "قلب متعاون"], ["noble job", "مهنة نبيلة"]
+    ],
+    sentences: [
+      ["Preparing for a career as a nurse starts long before working in a hospital.", "يبدأ التحضير لمهنة التمريض قبل وقت طويل من العمل في المشفى."],
+      ["First, you should study biology and chemistry well to understand how the human body works.", "أولاً، يجب أن تدرس علم الأحياء والكيمياء جيداً لتفهم كيف يعمل جسم الإنسان."],
+      ["Taking a basic first-aid course is also a great step.", "كما أن أخذ دورة أساسيات إسعاف أولي يعد خطوة رائعة."],
+      ["Volunteering at local clinics helps you practice teamwork and learn how to stay calm during emergencies.", "ويساعدك التطوع في العيادات المحلية على التمرن على العمل الجماعي وتعلم كيفية البقاء هادئاً أثناء حالات الطوارئ."],
+      ["You should also build physical strength to handle busy days.", "يجب أيضاً بناء القوة البدنية لتحمل الأيام المزدحمة."],
+      ["With solid training and a warm, helpful heart, you will be ready for this noble job.", "بالتدريب المتين والقلب الدافئ المحب للمساعدة، ستكون مستعداً لهذه المهنة النبيلة."]
+    ]
+  },
+  {
+    id: "s20", book: "wb", num: 8,
+    title: "The women's role in the Syrian society.",
+    vocab: [
+      ["women", "النساء"], ["true pillar", "ركيزة حقيقية"], ["society", "مجتمع"],
+      ["alongside", "إلى جانب"], ["raising", "تربية"], ["educated", "متعلم"],
+      ["kind", "لطيف"], ["generations", "أجيال"], ["lead", "يقود / يدير"],
+      ["businesses", "مشاريع"], ["skilled", "ماهر"], ["engineers", "مهندسات"],
+      ["judges", "قاضيات"], ["run", "يدير / يقود"], ["active", "نشيط"],
+      ["charity teams", "فرق خيرية"], ["traditional", "تقليدي"], ["crafts", "حرف يدوية"],
+      ["arts", "فنون"], ["alive", "حي"], ["creative ideas", "أفكار إبداعية"],
+      ["quiet strength", "قوة هادئة"], ["families", "عائلات"], ["overcome", "يتجاوز"],
+      ["hard times", "أوقات صعبة"], ["move forward", "يمضي قدماً"], ["equal doors", "أبواب متساوية"],
+      ["valuing", "تقدير"], ["stronger", "أقوى"], ["successful", "ناجح"]
+    ],
+    sentences: [
+      ["Women are a true pillar of Syrian society today.", "النساء ركيزة حقيقية في المجتمع السوري اليوم."],
+      ["Alongside raising educated and kind generations, Syrian women lead small businesses, work as skilled engineers and judges, and run active charity teams.", "فإلى جانب تربية أجيال متعلمة ولطيفة، تدير النساء السوريات مشاريع صغيرة، ويعملن كمهندسات وقاضيات ماهرات، ويقدن فرقاً خيرية نشيطة."],
+      ["Many women also keep traditional crafts and arts alive in cities and villages.", "كما تحافظ الكثير من النساء على الحرف والفنون التقليدية حية في المدن والقرى."],
+      ["Their creative ideas and quiet strength help families overcome hard times and move forward.", "وتساعد أفكارهن الإبداعية وقوتهن الهادئة العائلات على تجاوز الأوقات الصعبة والمضي قدماً."],
+      ["In my opinion, opening equal doors for women and valuing their daily work makes our whole country stronger and more successful.", "برأيي، فتح أبواب متساوية للنساء وتقدير عملهن اليومي يجعل بلدنا كله أقوى وأكثر نجاحاً."]
+    ]
+  },
+  {
+    id: "s21", book: "wb", num: 9,
+    title: "The role of robots to enhance human healthcare as you imagine in the future.",
+    vocab: [
+      ["enhance", "يحسن / يعزز"], ["imagine", "يتخيل"], ["in the future", "في المستقبل"],
+      ["smart robots", "روبوتات ذكية"], ["amazing", "مذهل"], ["changes", "تغييرات"],
+      ["hospitals", "مشاف"], ["tiny", "دقيق / صغير"], ["travel", "ينتقل"],
+      ["safely", "بأمان"], ["inside", "داخل"], ["blocked", "مسدود"],
+      ["blood vessels", "أوعية دموية"], ["cuts", "جروح"], ["robotic legs", "أرجل روبوتية"],
+      ["injured", "مصابون"], ["walk again", "يمشي مجدداً"], ["with ease", "بسهولة"],
+      ["halls", "ممرات"], ["clean rooms", "ينظف الغرف"], ["safe light", "ضوء آمن"],
+      ["heavy", "ثقيل"], ["supplies", "مستلزمات"], ["nurses", "ممرضون"],
+      ["costly", "مكلف"], ["reduce", "يقلل"], ["pain", "ألم"],
+      ["speed up", "يسرّع"], ["healing", "شفاء"], ["more lives", "أرواح أكثر"]
+    ],
+    sentences: [
+      ["In the future, smart robots will bring amazing changes to hospitals.", "في المستقبل، ستجلب الروبوتات الذكية تغييرات مذهلة للمشافي."],
+      ["Tiny robots will travel safely inside the human body to clean blocked blood vessels without any cuts.", "ستنتقل روبوتات دقيقة بأمان داخل جسم الإنسان لتنظيف الأوعية الدموية المسدودة دون أي جروح."],
+      ["Robotic legs will also help injured people walk again with ease.", "كما ستساعد الأرجل الروبوتية المصابين على المشي مجدداً بسهولة."],
+      ["Inside hospital halls, fast robots will clean rooms using safe light and carry heavy medical supplies to nurses.", "وداخل ممرات المشفى، ستنظف روبوتات سريعة الغرف باستخدام ضوء آمن وتحمل المستلزمات الطبية الثقيلة للممرضين."],
+      ["Although these machines will be costly to build, they will reduce pain, speed up healing, and help doctors save more lives.", "ورغم أن صناعة هذه الآلات ستكون مكلفة، إلا أنها ستقلل الألم وتسرّع الشفاء وتساعد الأطباء على إنقاذ المزيد من الأرواح."]
+    ]
+  },
+  {
+    id: "s22", book: "wb", num: 10,
+    title: "Many people visit your country, but they don't know a lot about it. Write an article to help them be culturally aware of your country.",
+    vocab: [
+      ["visit", "يزور"], ["culturally", "ثقافياً"], ["aware", "واع / مدرك"],
+      ["knowing", "معرفة"], ["local customs", "عادات محلية"], ["trip", "رحلة"],
+      ["wonderful", "رائع"], ["greet", "يحيي"], ["handshake", "مصافحة"],
+      ["offering", "تقديم"], ["sweet tea", "شاي حلو"], ["Arabic coffee", "قهوة عربية"],
+      ["guests", "ضيوف"], ["right away", "فوراً"], ["entering", "دخول"],
+      ["family homes", "منازل عائلات"], ["polite", "مهذب / أدب"], ["remove", "يخلع"],
+      ["shoes", "حذاء"], ["door", "باب"], ["visitors", "زوار"],
+      ["modestly", "باحتشام"], ["holy places", "أماكن مقدسة"], ["respect", "يحترم"],
+      ["prayer times", "أوقات الصلاة"], ["famous dishes", "أطباق شهيرة"], ["local sweets", "حلويات محلية"],
+      ["truly", "حقاً"], ["welcoming", "مرحب"], ["culture", "ثقافة"]
+    ],
+    sentences: [
+      ["If you visit Syria, knowing a few local customs will make your trip wonderful.", "إذا زرت سورية، فإن معرفة بعض العادات المحلية ستجعل رحلتك رائعة."],
+      ["Syrians greet each other with a warm handshake and love offering sweet tea or Arabic coffee to guests right away.", "يحيي السوريون بعضهم بمصافحة دافئة ويحبون تقديم الشاي الحلو أو القهوة العربية للضيوف فوراً."],
+      ["When entering some family homes, it is polite to remove your shoes at the door.", "وعند دخول بعض منازل العائلات من الأدب خلع الحذاء عند الباب."],
+      ["Visitors should also dress modestly in holy places and respect quiet prayer times.", "كما يجب على الزوار ارتداء ملابس محتشمة في الأماكن المقدسة واحترام أوقات الصلاة الهادئة."],
+      ["Be sure to try famous dishes like kibbeh and local sweets to truly enjoy our rich, welcoming culture.", "احرص على تجربة الأطباق الشهيرة مثل الكبة والحلويات المحلية لتستمتع حقاً بثقافتنا الغنية والمرحبة."]
+    ]
+  },
+  {
+    id: "s23", book: "wb", num: 11,
+    title: "The importance of law in people's lives.",
+    vocab: [
+      ["importance", "أهمية"], ["law", "القانون"], ["quiet shield", "درع هادئ"],
+      ["smooth", "سلس"], ["fair", "عادل"], ["clear laws", "قوانين واضحة"],
+      ["protect", "يحمي"], ["workers", "عمال"], ["wages", "أجور"],
+      ["ensure", "يضمن"], ["shops", "متاجر"], ["safe", "آمن"],
+      ["loud noise", "ضجيج عال"], ["late at night", "آخر الليل"], ["trade", "تجارة"],
+      ["honest", "أمين"], ["guard", "يحرس / يحمي"], ["weak people", "الضعفاء"],
+      ["unfair", "غير عادل"], ["treatment", "معاملة"], ["without", "بدون"],
+      ["daily tasks", "مهام يومية"], ["driving", "القيادة"], ["buying goods", "شراء بضائع"],
+      ["stressful", "مرهق"], ["risky", "خطير"], ["following", "اتباع"],
+      ["peace of mind", "راحة البال"], ["citizens", "مواطنون"], ["comfort", "راحة"]
+    ],
+    sentences: [
+      ["Law is the quiet shield that keeps daily life smooth and fair.", "القانون هو الدرع الهادئ الذي يبقي الحياة اليومية سلسة وعادلة."],
+      ["Clear laws protect workers' wages, ensure that food in shops is safe and clean, and stop loud noise late at night.", "تحمي القوانين الواضحة أجور العمال، وتضمن أن الطعام في المتاجر آمن ونظيف، وتوقف الضجيج العالي في وقت متأخر من الليل."],
+      ["They also make trade honest and guard weak people from unfair treatment.", "كما تجعل التجارة أمينة وتحمي الضعفاء من المعاملة غير العادلة."],
+      ["Without laws, simple daily tasks like driving or buying goods would become stressful and risky.", "وبدون قوانين ستصبح المهام اليومية البسيطة مثل القيادة أو شراء البضائع مرهقة وخطيرة."],
+      ["In my opinion, following the law gives everyone peace of mind and helps all citizens live together in comfort.", "برأيي، اتباع القانون يمنح الجميع راحة البال ويساعد جميع المواطنين على العيش معاً براحة."]
+    ]
+  },
+  {
+    id: "s24", book: "wb", num: 12,
+    title: "Write an essay of no more than 80 words about the arguments for or against e-learning at school. Make sure you give your opinion.",
+    vocab: [
+      ["arguments", "حجج / آراء"], ["e-learning", "تعليم إلكتروني"], ["pros and cons", "إيجابيات وسلبيات"],
+      ["positive side", "جانب إيجابي"], ["replay", "يعيد تشغيل"], ["hard lessons", "دروس صعبة"],
+      ["anytime", "في أي وقت"], ["save paper", "يوفر الورق"], ["keep studying", "يواصل الدراسة"],
+      ["sick", "مريض"], ["at home", "في المنزل"], ["however", "ومع ذلك"],
+      ["weak", "ضعيف"], ["connections", "اتصالات"], ["interrupt", "يقطع"],
+      ["classes", "صفوف / دروس"], ["long hours", "ساعات طويلة"], ["hurt", "يؤذي"],
+      ["eyes", "الأعين"], ["easily", "بسهولة"], ["distracted", "مشتت"],
+      ["games", "ألعاب"], ["great helper", "مساعد رائع"], ["support", "يدعم"],
+      ["classrooms", "صفوف دراسية"], ["rather than", "بدلاً من"], ["replace", "يحل محل"],
+      ["gain", "يكتسب"], ["modern skills", "مهارات حديثة"], ["connection", "تواصل"]
+    ],
+    sentences: [
+      ["E-learning at school has clear pros and cons.", "للتعليم الإلكتروني في المدرسة إيجابيات وسلبيات واضحة."],
+      ["On the positive side, students can replay hard lessons anytime, save paper, and keep studying even when they are sick at home.", "من الجانب الإيجابي، يمكن للطلاب إعادة الدروس الصعبة في أي وقت، وتوفير الورق، ومواصلة الدراسة حتى عندما يكونون مرضى في المنزل."],
+      ["However, weak internet connections can interrupt classes, long hours hurt the eyes, and students get easily distracted by games.", "ومع ذلك، قد يقطع ضعف الإنترنت الدروس، وتؤذي الساعات الطويلة الأعين، ويتشتت الطلاب بسهولة بسبب الألعاب."],
+      ["In my opinion, e-learning is a great helper, but it should support real classrooms rather than replace them.", "برأيي، التعليم الإلكتروني مساعد رائع، لكن يجب أن يدعم الصفوف الحقيقية بدلاً من أن يحل محلها."],
+      ["That way, students gain both modern skills and real human connection.", "وبهذه الطريقة، يكتسب الطلاب المهارات الحديثة والتواصل الإنساني الحقيقي معاً."]
+    ]
+  }
+];
+
+
+const ARTS_TOPICS = [
+  {
+    id: "a1", book: "sb", num: 1,
+    title: "A job you want after graduation.",
+    vocab: [
+      ["graduation", "تخرج"], ["university", "جامعة"], ["work as", "يعمل كـ"],
+      ["dentist", "طبيب أسنان"], ["chose", "اختار"], ["job", "وظيفة"],
+      ["because", "لأن"], ["stop", "يوقف"], ["pain", "ألم"],
+      ["help", "يساعد"], ["smile", "يبتسم"], ["confidence", "ثقة"],
+      ["studying", "دراسة"], ["dentistry", "طب الأسنان"], ["takes", "يستغرق"],
+      ["years", "سنوات"], ["hard work", "عمل جاد"], ["calming", "تهدئة"],
+      ["scared", "خائف"], ["patients", "مرضى"], ["always", "دائماً"],
+      ["easy", "سهل"], ["still", "مع ذلك"], ["ready", "مستعد"],
+      ["practice", "يتدرب"], ["stay calm", "يبقى هادئاً"], ["steady hands", "أيد ثابتة"],
+      ["skills", "مهارات"], ["kind heart", "قلب طيب"], ["pride", "فخر"]
+    ],
+    sentences: [
+      ["My name is Younes, and after university, I want to work as a dentist.", "اسمي يونس، وبعد الجامعة، أريد أن أعمل طبيب أسنان."],
+      ["I chose this job because I want to stop people's pain and help them smile with confidence.", "اخترت هذه الوظيفة لأنني أريد إيقاف آلام الناس ومساعدتهم على الابتسام بثقة."],
+      ["Studying dentistry takes years of hard work, and calming scared patients is not always easy.", "دراسة طب الأسنان تستغرق سنوات من العمل الجاد، وتهدئة المرضى الخائفين ليست سهلة دائماً."],
+      ["Still, I am ready to practice every day and stay calm at work.", "ومع ذلك، أنا مستعد للتدرب كل يوم والبقاء هادئاً في العمل."],
+      ["A good dentist needs steady hands, good skills, and a kind heart.", "الطبيب الجيد يحتاج إلى أيد ثابتة ومهارات جيدة وقلب طيب."],
+      ["For me, doing a useful job brings pride and a happy future.", "بالنسبة لي، القيام بوظيفة مفيدة يجلب الفخر ومستقبلاً سعيداً."]
+    ]
+  },
+  {
+    id: "a2", book: "sb", num: 2,
+    title: "A personal experience in which you failed but then you could achieve your target.",
+    vocab: [
+      ["experience", "تجربة"], ["failed", "فشل"], ["achieve", "يحقق"],
+      ["target", "هدف"], ["joined", "انضم / شارك"], ["robotics", "روبوتات"],
+      ["contest", "مسابقة"], ["small", "صغير"], ["machine", "آلة / جهاز"],
+      ["stopped", "توقف"], ["stage", "مسرح"], ["lost", "خسر"],
+      ["prize", "جائزة"], ["felt", "شعر"], ["sad", "حزين"],
+      ["in front of", "أمام"], ["everyone", "الجميع"], ["trying", "المحاولة"],
+      ["forever", "للأبد"], ["however", "لكن"], ["mistake", "خطأ"],
+      ["try again", "يحاول مجدداً"], ["spent", "قضى"], ["testing", "اختبار"],
+      ["wires", "أسلاك"], ["fixing", "إصلاح"], ["broken parts", "قطع معطلة"],
+      ["smoothly", "بسلاسة"], ["won", "فاز"], ["failure", "فشل"]
+    ],
+    sentences: [
+      ["Two years ago, I joined a school robotics contest, but my small machine stopped working on stage.", "قبل عامين شاركت في مسابقة روبوتات مدرسية، لكن جهازي الصغير توقف عن العمل على المسرح."],
+      ["I lost the prize and felt very sad in front of everyone.", "خسرت الجائزة وشعرت بحزن شديد أمام الجميع."],
+      ["For a few days, I wanted to stop trying forever.", "لبضعة أيام، أردت التوقف عن المحاولة للأبد."],
+      ["However, my brother Younes told me to find the mistake and try again.", "لكن أخي يونس أخبرني أن أبحث عن الخطأ وأحاول مجدداً."],
+      ["I spent weeks testing the wires and fixing the broken parts.", "قضيت أسابيع في اختبار الأسلاك وإصلاح القطع المعطلة."],
+      ["The next year, my robot worked smoothly and won first place.", "في العام التالي، عمل الروبوت بسلاسة وفاز بالمركز الأول."],
+      ["That taught me that failure helps us learn.", "علمني ذلك أن الفشل يساعدنا على التعلم."]
+    ]
+  },
+  {
+    id: "a3", book: "sb", num: 3,
+    title: "The influence of poetry in people's lives.",
+    vocab: [
+      ["influence", "تأثير"], ["poetry", "الشعر"], ["special", "خاص"],
+      ["power", "قوة"], ["touches", "يلامس"], ["hearts", "قلوب"],
+      ["every age", "كل عصر"], ["simple lines", "أبيات بسيطة"], ["poem", "قصيدة"],
+      ["turn into", "يحوّل إلى"], ["deep sadness", "حزن عميق"], ["hope", "أمل"],
+      ["bring back", "يستعيد"], ["sweet", "جميل / حلو"], ["childhood", "طفولة"],
+      ["memories", "ذكريات"], ["share", "يتشارك"], ["verses", "أبيات شعرية"],
+      ["weddings", "أعراس"], ["hard times", "أوقات صعبة"], ["gatherings", "جلسات / تجمعات"],
+      ["language", "لغة"], ["rich", "غني"], ["everyday life", "حياة يومية"],
+      ["fresh way", "طريقة جديدة"], ["reading", "قراءة"], ["kinder", "أكثر لطفاً"],
+      ["express", "يعبر عن"], ["feelings", "مشاعر"], ["normal words", "كلمات عادية"]
+    ],
+    sentences: [
+      ["Poetry has a special power that touches people's hearts in every age.", "للشعر قوة خاصة تلامس قلوب الناس في كل عصر."],
+      ["With just a few simple lines, a poem can turn deep sadness into hope or bring back sweet childhood memories.", "ببضعة أبيات بسيطة فقط، تستطيع القصيدة تحويل الحزن العميق إلى أمل أو استعادة ذكريات الطفولة الجميلة."],
+      ["People often share verses at weddings, in hard times, and during family gatherings.", "غالباً ما يتشارك الناس الأبيات الشعرية في الأعراس، وفي الأوقات الصعبة، وخلال الجلسات العائلية."],
+      ["Poetry also keeps our language rich and helps us see everyday life in a fresh way.", "كما يحافظ الشعر على غنى لغتنا ويساعدنا على رؤية الحياة اليومية بطريقة جديدة."],
+      ["In my opinion, reading poems makes us kinder and helps us express feelings that normal words cannot say.", "برأيي، قراءة القصائد تجعلنا أكثر لطفاً وتساعدنا على التعبير عن مشاعر لا تستطيع الكلمات العادية قولها."]
+    ]
+  },
+  {
+    id: "a4", book: "sb", num: 4,
+    title: "A summary of a play you've attended or read about.",
+    vocab: [
+      ["summary", "ملخص"], ["play", "مسرحية"], ["last month", "الشهر الماضي"],
+      ["famous", "شهير"], ["called", "تُدعى"], ["story", "قصة"],
+      ["is set in", "تدور أحداثها في"], ["old Britain", "بريطانيا القديمة"], ["follows", "تتبع / تدور حول"],
+      ["aging king", "ملك مسن"], ["decides", "يقرر"], ["divide", "يقسم"],
+      ["land", "أرض / مملكة"], ["among", "بين"], ["daughters", "بنات"],
+      ["older", "أكبر سناً"], ["sweet words", "كلمات معسولة"], ["false", "كاذب"],
+      ["win", "يكسب"], ["trust", "ثقة"], ["youngest", "الأصغر"],
+      ["speaks", "تتحدث"], ["honestly", "بصدق"], ["sent away", "طُردت بعيداً"],
+      ["treat badly", "يعامل بسوء"], ["in the end", "في النهاية"], ["painful lesson", "درس مؤلم"],
+      ["true love", "حب حقيقي"], ["actions", "أفعال"], ["empty words", "كلمات فارغة"]
+    ],
+    sentences: [
+      ["Last month, I read a famous play called King Lear by William Shakespeare.", "في الشهر الماضي، قرأت مسرحية شهيرة تدعى \"الملك لير\" لوليام شكسبير."],
+      ["The story is set in old Britain and follows an aging king who decides to divide his land among his three daughters.", "تدور القصة في بريطانيا القديمة حول ملك مسن يقرر تقسيم مملكته بين بناته الثلاث."],
+      ["His two older daughters use sweet, false words to win his trust, while his youngest daughter speaks honestly and gets sent away.", "تستخدم ابنتاه الكبريان كلمات معسولة وكاذبة لكسب ثقته، بينما تتحدث ابنته الصغرى بصدق فيطردها بعيداً."],
+      ["Later, the older daughters treat him badly.", "ولاحقاً، تعامله الابنتان الكبريان بسوء."],
+      ["In the end, King Lear learns a painful lesson: true love shows in actions, not empty words.", "في النهاية، يتعلم الملك لير درساً مؤلماً: الحب الحقيقي يظهر في الأفعال، لا في الكلمات الفارغة."]
+    ]
+  },
+  {
+    id: "a5", book: "sb", num: 5,
+    title: "A person's rights and duties in society.",
+    vocab: [
+      ["citizen", "مواطن"], ["society", "مجتمع"], ["clear", "واضح"],
+      ["rights", "حقوق"], ["important", "مهم"], ["duties", "واجبات"],
+      ["safe home", "منزل آمن"], ["earn", "يكسب"], ["fair wage", "أجر عادل"],
+      ["enjoy", "يستمتع"], ["clean parks", "حدائق نظيفة"], ["share", "يشارك"],
+      ["without fear", "دون خوف"], ["same time", "الوقت نفسه"], ["telling", "قول"],
+      ["truth", "الصدق"], ["caring for", "رعاية"], ["elderly", "مسنون"],
+      ["neighbors", "جيران"], ["paying", "دفع"], ["bills", "فواتير"],
+      ["honestly", "بأمانة"], ["keeping", "حفظ / إبقاء"], ["streets", "شوارع"],
+      ["ask for", "يطالب بـ"], ["ignore", "يتجاهل"], ["part", "دور"],
+      ["trust", "يثق"], ["each other", "بعضهم بعضاً"], ["peace", "سلام"]
+    ],
+    sentences: [
+      ["Every citizen in society has clear rights and important duties.", "لكل مواطن في المجتمع حقوق واضحة وواجبات مهمة."],
+      ["People have the right to live in a safe home, earn a fair wage, enjoy clean parks, and share their ideas without fear.", "للناس الحق في العيش في منزل آمن، وكسب أجر عادل، والاستمتاع بحدائق نظيفة، ومشاركة أفكارهم دون خوف."],
+      ["At the same time, they have duties like telling the truth, caring for elderly neighbors, paying their bills honestly, and keeping their streets clean.", "وفي الوقت نفسه عليهم واجبات مثل قول الصدق، ورعاية الجيران المسنين، ودفع فواتيرهم بأمانة، والحفاظ على نظافة شوارعهم."],
+      ["You cannot ask for your rights if you ignore your duties.", "لا يمكنك المطالبة بحقوقك إذا تجاهلت واجباتك."],
+      ["When everyone does their part, people trust each other and live in peace.", "وعندما يؤدي الجميع دورهم، يثق الناس ببعضهم بعضاً ويعيشون بسلام."]
+    ]
+  },
+  {
+    id: "a6", book: "sb", num: 6,
+    title: "Write an article to your school magazine about students' rights and duties at school.",
+    vocab: [
+      ["article", "مقالة"], ["magazine", "مجلة"], ["second home", "بيت ثان"],
+      ["fair rules", "قواعد عادلة"], ["calm", "هادئ"], ["happy", "سعيد"],
+      ["student", "طالب"], ["classroom", "صف دراسي"], ["library", "مكتبة"],
+      ["science labs", "مخابر علوم"], ["questions", "أسئلة"], ["freely", "بحرية"],
+      ["fair marks", "علامات عادلة"], ["in return", "بالمقابل"], ["simple", "بسيط"],
+      ["follow", "يتبع"], ["arrive early", "يصل مبكراً"], ["desks", "مقاعد"],
+      ["clean", "نظيف"], ["bring", "يحضر"], ["books", "كتب"],
+      ["younger", "أصغر سناً"], ["when needed", "عند الحاجة"], ["listening", "الاستماع"],
+      ["carefully", "بعناية"], ["lessons", "دروس"], ["matters", "يهم / مهم"],
+      ["meet", "يلتقي"], ["wonderful", "رائع"], ["learn", "يتعلم"]
+    ],
+    sentences: [
+      ["School is our second home, and fair rules keep it calm and happy.", "المدرسة هي بيتنا الثاني، والقواعد العادلة تبقيها هادئة وسعيدة."],
+      ["Every student has the right to sit in a quiet classroom, use the library and science labs, ask questions freely, and get fair marks.", "لكل طالب الحق في الجلوس في صف هادئ، واستخدام المكتبة ومخابر العلوم، وطرح الأسئلة بحرية، والحصول على علامات عادلة."],
+      ["In return, students have simple duties to follow.", "وبالمقابل، على الطلاب واجبات بسيطة يجب اتباعها."],
+      ["They should arrive early, keep their desks clean, bring their books, and help younger students when needed.", "يجب أن يصلوا مبكراً، ويحافظوا على نظافة مقاعدهم، ويحضروا كتبهم، ويساعدوا الطلاب الأصغر سناً عند الحاجة."],
+      ["Listening carefully during lessons also matters a lot.", "كما أن الاستماع بعناية أثناء الدروس أمر مهم جداً."],
+      ["When rights and duties meet, school becomes a wonderful place to learn.", "عندما تلتقي الحقوق بالواجبات، تصبح المدرسة مكاناً رائعاً للتعلم."]
+    ]
+  },
+  {
+    id: "a7", book: "sb", num: 7,
+    title: "The benefits of reading in our life.",
+    vocab: [
+      ["benefits", "فوائد"], ["reading", "القراءة"], ["daily habits", "عادات يومية"],
+      ["anyone", "أي شخص"], ["build", "يبني"], ["opening", "فتح"],
+      ["travel", "يسافر"], ["new places", "أماكن جديدة"], ["meet", "يقابل"],
+      ["wise people", "أشخاص حكماء"], ["leaving", "مغادرة"], ["chair", "كرسي"],
+      ["fills", "يملأ"], ["mind", "عقل"], ["useful facts", "حقائق مفيدة"],
+      ["improves", "يحسن"], ["spelling", "إملاء"], ["teaches", "يعلم"],
+      ["clearly", "بوضوح"], ["quiet way", "وسيلة هادئة"], ["relax", "يسترخي"],
+      ["forget", "ينسى"], ["daily stress", "توتر يومي"], ["sleeping", "النوم"],
+      ["spending", "قضاء"], ["minutes", "دقائق"], ["smarter", "أكثر ذكاءً"],
+      ["calmer", "أكثر هدوءاً"], ["prepared", "مستعد"], ["life", "حياة"]
+    ],
+    sentences: [
+      ["Reading books is one of the best daily habits anyone can build.", "قراءة الكتب هي واحدة من أفضل العادات اليومية التي يمكن لأي شخص بناؤها."],
+      ["Opening a good book lets you travel to new places and meet wise people without leaving your chair.", "فتح كتاب جيد يتيح لك السفر إلى أماكن جديدة ومقابلة أشخاص حكماء دون مغادرة كرسيك."],
+      ["Reading fills your mind with useful facts, improves your spelling, and teaches you how to write clearly.", "تملأ القراءة عقلك بالحقائق المفيدة، وتحسن إملاءك، وتعلمك كيف تكتب بوضوح."],
+      ["It is also a quiet way to relax and forget daily stress before sleeping.", "كما أنها وسيلة هادئة للاسترخاء ونسيان التوتر اليومي قبل النوم."],
+      ["In my opinion, spending just twenty minutes reading every day makes us smarter, calmer, and better prepared for life.", "برأيي قضاء عشرين دقيقة فقط في القراءة كل يوم يجعلنا أكثر ذكاءً وهدوءاً واستعداداً للحياة."]
+    ]
+  },
+  {
+    id: "a8", book: "sb", num: 8,
+    title: "Some people think that money and friendship are important for happiness. In your opinion, which is more important, and why?",
+    vocab: [
+      ["both", "كلاهما"], ["money", "المال"], ["friendship", "الصداقة"],
+      ["matter", "مهم"], ["yet", "لكن"], ["believe", "يعتقد"],
+      ["true", "حقيقي"], ["happiness", "سعادة"], ["buy", "يشتري"],
+      ["big house", "منزل كبير"], ["nice clothes", "ملابس جميلة"], ["good food", "طعام جيد"],
+      ["comfort", "يواسي"], ["feel sad", "يشعر بالحزن"], ["lonely", "وحيد"],
+      ["loyal friend", "صديق وفي"], ["stands beside", "يقف بجانب"], ["during", "خلال / في"],
+      ["hard days", "أيام صعبة"], ["shares", "يشارك"], ["laughs", "ضحكات"],
+      ["listens to", "يستمع لـ"], ["worries", "هموم"], ["asking for", "طلب"],
+      ["anything back", "أي مقابل"], ["earn", "يكسب"], ["again", "مجدداً"],
+      ["finding", "العثور على"], ["rare gift", "هدية نادرة"], ["for life", "مدى الحياة"]
+    ],
+    sentences: [
+      ["Both money and friendship matter in life, yet I believe true friendship is much more important for real happiness.", "كل من المال والصداقة مهم في الحياة، ولكنني أعتقد أن الصداقة الحقيقية أكثر أهمية بكثير للسعادة الفعلية."],
+      ["Money can buy a big house, nice clothes, and good food, but it cannot comfort you when you feel sad or lonely.", "يمكن للمال أن يشتري منزلاً كبيراً وملابس جميلة وطعاماً جيداً، لكنه لا يستطيع مواساتك عندما تشعر بالحزن أو الوحدة."],
+      ["A loyal friend stands beside you during hard days, shares your laughs, and listens to your worries without asking for anything back.", "الصديق الوفي يقف بجانبك في الأيام الصعبة، ويشاركك ضحكاتك، ويستمع لهمومك دون أن يطلب أي مقابل."],
+      ["You can always earn money again, but finding a real friend is a rare gift for life.", "يمكنك دائماً كسب المال مجدداً، لكن العثور على صديق حقيقي هو هدية نادرة مدى الحياة."]
+    ]
+  },
+  {
+    id: "a9", book: "sb", num: 9,
+    title: "Write an article about what it takes to be a good citizen in your community.",
+    vocab: [
+      ["true love", "حب حقيقي"], ["country", "وطن / بلد"], ["shows", "يظهر"],
+      ["daily acts", "أفعال يومية"], ["loud words", "كلمات عالية"], ["good citizen", "مواطن صالح"],
+      ["cares about", "يهتم بـ"], ["neighbors", "جيران"], ["waiting for", "انتظار"],
+      ["reward", "مكافأة"], ["old person", "شخص مسن"], ["carry", "يحمل"],
+      ["heavy bags", "أكياس ثقيلة"], ["join", "يشارك في"], ["clean-up days", "أيام التنظيف"],
+      ["never", "أبداً"], ["waste", "يهدر"], ["bread", "خبز"],
+      ["drive safely", "يقود بأمان"], ["patiently", "بصبر"], ["lines", "طوابير"],
+      ["speak politely", "يتحدث بأدب"], ["workers", "عمال"], ["strangers", "غرباء"],
+      ["warm smile", "ابتسامة دافئة"], ["neighborhood", "الحي"], ["brighter", "أكثر إشراقاً"],
+      ["habits", "عادات"], ["safer", "أكثر أماناً"], ["happier", "أكثر سعادة"]
+    ],
+    sentences: [
+      ["True love for your country shows in small daily acts, not loud words.", "يظهر الحب الحقيقي لبلدك في الأفعال اليومية الصغيرة، لا في الكلمات العالية."],
+      ["A good citizen cares about neighbors without waiting for a reward.", "المواطن الصالح يهتم بجيرانه دون انتظار مكافأة."],
+      ["They help an old person carry heavy bags, join local clean-up days, and never waste bread or water.", "فهو يساعد شخصاً مسناً في حمل الأكياس الثقيلة، ويشارك في أيام التنظيف المحلية، ولا يهدر الخبز أو الماء أبداً."],
+      ["They also drive safely, wait patiently in lines, and speak politely to workers and strangers.", "كما يقود سيارته بأمان، وينتظر بصبر في الطوابير، ويتحدث بأدب مع العمال والغرباء."],
+      ["Even a warm smile makes the neighborhood brighter.", "حتى الابتسامة الدافئة تجعل الحي أكثر إشراقاً."],
+      ["When each of us chooses these simple habits, our whole community becomes safer and happier.", "عندما يختار كل واحد منا هذه العادات البسيطة، يصبح مجتمعنا كله أكثر أماناً وسعادة."]
+    ]
+  },
+  {
+    id: "a10", book: "sb", num: 10,
+    title: "In your own words, write a summary of the Epic of Gilgamesh.",
+    vocab: [
+      ["epic", "ملحمة"], ["oldest", "أقدم"], ["stories", "قصص"],
+      ["human history", "تاريخ البشرية"], ["brave", "شجاع"], ["harsh", "قاس"],
+      ["king", "ملك"], ["ancient", "قديم"], ["changes", "تتغير"],
+      ["meets", "يلتقي بـ"], ["wild man", "رجل بري"], ["closest", "الأقرب"],
+      ["together", "معاً"], ["face", "يواجه"], ["scary", "مخيف"],
+      ["monsters", "وحوش"], ["wiser", "أكثر حكمة"], ["sadly", "للأسف"],
+      ["dies", "يموت"], ["travels", "يسافر"], ["across", "عبر"],
+      ["dangerous", "خطير"], ["lands", "أراض"], ["looking for", "يبحث عن"],
+      ["secret", "سر"], ["live forever", "حياة أبدية"], ["returns home", "يعود لوطنه"],
+      ["escape death", "يهرب من الموت"], ["good deeds", "أعمال صالحة"], ["truly lasts", "يبقى حقاً"]
+    ],
+    sentences: [
+      ["The Epic of Gilgamesh is one of the oldest stories in human history.", "ملحمة جلجامش هي واحدة من أقدم القصص في تاريخ البشرية."],
+      ["It follows Gilgamesh, a brave but harsh king of ancient Uruk.", "تدور حول جلجامش، وهو ملك شجاع لكنه قاس في مدينة أوروك القديمة."],
+      ["His life changes when he meets Enkidu, a wild man who becomes his closest friend.", "تتغير حياته عندما يلتقي بأنكيدو، الرجل البري الذي يصبح أقرب صديق له."],
+      ["Together, they face scary monsters and become wiser.", "يواجهان معاً وحوشاً مخيفة ويصبحان أكثر حكمة."],
+      ["When Enkidu sadly dies, Gilgamesh travels across dangerous lands looking for a secret to live forever.", "وعندما يموت أنكيدو للأسف، يسافر جلجامش عبر أراض خطيرة بحثاً عن سر الحياة الأبدية."],
+      ["Finally, he returns home knowing that humans cannot escape death, so doing good deeds is what truly lasts.", "وأخيراً، يعود إلى وطنه مدركاً أن البشر لا يمكنهم الهروب من الموت، لذا فإن الأعمال الصالحة هي ما يبقى حقاً."]
+    ]
+  },
+  {
+    id: "a11", book: "sb", num: 11,
+    title: "The role of art in the development of our world.",
+    vocab: [
+      ["role", "دور"], ["art", "الفن"], ["development", "تطور"],
+      ["universal", "عالمي"], ["language", "لغة"], ["brings", "يجلب / يضفي"],
+      ["color", "لون"], ["meaning", "معنى"], ["painting", "الرسم"],
+      ["music", "الموسيقى"], ["theater", "المسرح"], ["stone statues", "تماثيل حجرية"],
+      ["artists", "فنانون"], ["record", "يوثق"], ["generations", "أجيال"],
+      ["pushes", "يدفع"], ["societies", "مجتمعات"], ["forward", "إلى الأمام"],
+      ["inspiring", "إلهام"], ["creative", "إبداعي"], ["thinking", "تفكير"],
+      ["fresh designs", "تصاميم جديدة"], ["buildings", "مبان"], ["films", "أفلام"],
+      ["moving song", "أغنية مؤثرة"], ["bright", "مشرق"], ["unite", "يوحد"],
+      ["hearts", "قلوب"], ["nicer", "أجمل"], ["warmer", "أكثر دفئاً"]
+    ],
+    sentences: [
+      ["Art is a universal language that brings color and meaning to our world.", "الفن لغة عالمية تضفي اللون والمعنى على عالمنا."],
+      ["Through painting, music, theater, and old stone statues, artists record human history for future generations.", "ومن خلال الرسم والموسيقى والمسرح والتماثيل الحجرية القديمة، يوثق الفنانون تاريخ البشرية للأجيال القادمة."],
+      ["Art also pushes societies forward by inspiring creative thinking and fresh designs in buildings, books, and films.", "كما يدفع الفن المجتمعات إلى الأمام عبر إلهام التفكير الإبداعي والتصاميم الجديدة في المباني والكتب والأفلام."],
+      ["Even when people speak different languages, a moving song or a bright painting can unite their hearts.", "وحتى عندما يتحدث الناس لغات مختلفة، يمكن لأغنية مؤثرة أو لوحة مشرقة أن توحد قلوبهم."],
+      ["In my opinion, art makes daily life nicer and helps people build a warmer, more creative world.", "برأيي، يجعل الفن الحياة اليومية أجمل ويساعد الناس على بناء عالم أكثر دفئاً وإبداعاً."]
+    ]
+  },
+  {
+    id: "a12", book: "sb", num: 12,
+    title: "Write about a famous legend.",
+    vocab: [
+      ["famous", "مشهور"], ["legends", "أساطير"], ["history", "التاريخ"],
+      ["story", "قصة"], ["takes place", "تدور أحداثها"], ["forest", "غابة"],
+      ["old England", "إنكلترا القديمة"], ["brave", "شجاع"], ["clever", "ذكي"],
+      ["lives", "يعيش"], ["woods", "غابة / أحراش"], ["loyal friends", "أصدقاء أوفياء"],
+      ["takes", "يأخذ"], ["money", "مال"], ["rich", "غني"],
+      ["greedy", "طماع"], ["rulers", "حكام"], ["gives", "يعطي"],
+      ["poor families", "عائلات فقيرة"], ["need", "يحتاج"], ["food", "طعام"],
+      ["although", "رغم أن"], ["royal guards", "الحرس الملكي"], ["try hard", "يحاول بجد"],
+      ["catch", "يقبض على"], ["escapes", "يهرب"], ["teaches", "يعلم"],
+      ["care for", "يهتم بـ"], ["weak", "ضعيف"], ["justice", "العدالة"]
+    ],
+    sentences: [
+      ["One of the most famous legends in history is the story of Robin Hood.", "واحدة من أشهر الأساطير في التاريخ هي قصة روبن هود."],
+      ["It takes place in Sherwood Forest in old England.", "تدور أحداثها في غابة شيروود في إنكلترا القديمة."],
+      ["Robin Hood is a brave, clever man who lives in the woods with his loyal friends.", "روبن هود رجل شجاع وذكي يعيش في الغابة مع أصدقائه الأوفياء."],
+      ["He takes money from rich, greedy rulers and gives it to poor families who need food and help.", "يأخذ المال من الحكام الأغنياء الطماعين ويعطيه للعائلات الفقيرة التي تحتاج إلى الطعام والمساعدة."],
+      ["Although the royal guards try hard to catch him, Robin always escapes.", "ورغم أن الحرس الملكي يحاول بجد القبض عليه، إلا أن روبن يهرب دائماً."],
+      ["This legend teaches us to care for the weak and stand up for justice.", "تعلمنا هذه الأسطورة أن نهتم بالضعفاء ونقف إلى جانب العدالة."]
+    ]
+  },
+  {
+    id: "a13", book: "wb", num: 1,
+    title: "A personal experience in which you have made an important decision that changed your life.",
+    vocab: [
+      ["decision", "قرار"], ["changed", "غير"], ["last winter", "الشتاء الماضي"],
+      ["noticed", "لاحظ"], ["staying up", "السهر"], ["late", "متأخر"],
+      ["phone", "هاتف"], ["hurting", "يضر"], ["health", "صحة"],
+      ["grades", "علامات"], ["woke up", "استيقظ"], ["tired", "متعب"],
+      ["focus", "يركز"], ["in class", "في الصف"], ["firm", "حازم"],
+      ["nightly", "ليلي"], ["routine", "روتين"], ["started", "بدأ"],
+      ["leaving", "ترك"], ["another room", "غرفة أخرى"], ["o'clock", "الساعة"],
+      ["short book", "كتاب قصير"], ["before bed", "قبل النوم"], ["first week", "الأسبوع الأول"],
+      ["hard", "صعب"], ["soon", "سرعان ما"], ["fresh", "نشيط / مرتاح"],
+      ["active", "نشيط"], ["improved", "تحسن"], ["greatly", "بشكل كبير"]
+    ],
+    sentences: [
+      ["Last winter, I noticed that staying up late on my phone was hurting my health and my grades.", "في الشتاء الماضي، لاحظت أن السهر المتأخر على هاتفي يضر بصحتي وعلاماتي."],
+      ["I always woke up tired and could not focus in class.", "كنت أستيقظ دائماً متعباً ولا أستطيع التركيز في الصف."],
+      ["So, I made a firm decision to change my nightly routine.", "لذلك، اتخذت قراراً حازماً بتغيير روتيني الليلي."],
+      ["I started leaving my phone in another room at ten o'clock and reading a short book before bed.", "بدأت أترك هاتفي في غرفة أخرى عند الساعة العاشرة وأقرأ كتاباً قصيراً قبل النوم."],
+      ["The first week felt hard, but soon I started waking up fresh and active.", "بدا الأسبوع الأول صعباً، لكنني سرعان ما بدأت أستيقظ نشيطاً ومرتاحاً."],
+      ["That simple decision improved my health and school marks greatly.", "ذلك القرار البسيط حسّن صحتي وعلاماتي المدرسية بشكل كبير."]
+    ]
+  },
+  {
+    id: "a14", book: "wb", num: 2,
+    title: "Someone who has influenced you to be the best version.",
+    vocab: [
+      ["uncle", "عم / خال"], ["influenced", "أثر بـ"], ["most", "الأكثر"],
+      ["whenever", "كلما"], ["worried", "قلق"], ["lost", "تائه / ضائع"],
+      ["big tasks", "مهام كبيرة"], ["sat beside", "جلس بجانب"], ["smiled", "ابتسم"],
+      ["kindly", "بلطف"], ["listened", "استمع"], ["judging", "الحكم على"],
+      ["taught", "علّم"], ["break", "يقسم"], ["hard goals", "أهداف صعبة"],
+      ["daily steps", "خطوات يومية"], ["fear", "يخاف"], ["mistakes", "أخطاء"],
+      ["calm words", "كلمات هادئة"], ["honest life", "حياة أمينة"], ["showed", "أظهر / أرى"],
+      ["real strength", "قوة حقيقية"], ["thanks to", "بفضل"], ["constant", "مستمر"],
+      ["support", "دعم"], ["harder", "بجد أكبر"], ["believe in", "يؤمن"],
+      ["myself", "نفسي"], ["follow", "يتبع"], ["wise advice", "نصيحة حكيمة"]
+    ],
+    sentences: [
+      ["My uncle Younes is the person who influenced me the most in my life.", "عمي يونس هو أكثر شخص أثر بي في حياتي."],
+      ["Whenever I felt worried or lost before big tasks, he sat beside me, smiled kindly, and listened without judging.", "كلما شعرت بالقلق أو الضياع قبل المهام الكبيرة، كان يجلس بجانبي، ويبتسم بلطف، ويستمع إلي دون أن يحكم علي."],
+      ["He taught me to break hard goals into small daily steps and never fear making mistakes.", "علمني تقسيم الأهداف الصعبة إلى خطوات يومية صغيرة وألا أخاف أبداً من ارتكاب الأخطاء."],
+      ["His calm words and honest life showed me what real strength means.", "كلماته الهادئة وحياته الأمينة أرتني معنى القوة الحقيقية."],
+      ["Thanks to his constant support, I work harder and believe in myself.", "وبفضل دعمه المستمر، أعمل بجد أكبر وأؤمن بنفسي."],
+      ["I will always follow his wise advice.", "وسأتبع دائماً نصيحته الحكيمة."]
+    ]
+  },
+  {
+    id: "a15", book: "wb", num: 3,
+    title: "A famous poet in your country.",
+    vocab: [
+      ["famous", "مشهور"], ["poet", "شاعر"], ["loved", "محبوب"],
+      ["was born", "وُلد"], ["learned", "تعلم"], ["Arabic poetry", "شعر عربي"],
+      ["father", "والد"], ["young boy", "صبي صغير"], ["worked as", "عمل كـ"],
+      ["teacher", "مدرس"], ["Aleppo", "حلب"], ["many years", "سنوات طويلة"],
+      ["wrote", "كتب"], ["hundreds", "مئات"], ["bright poems", "قصائد مشرقة"],
+      ["homeland", "وطن"], ["unity", "وحدة"], ["hope", "أمل"],
+      ["especially", "بشكل خاص"], ["writing", "كتابة"], ["joyful", "مبهج"],
+      ["songs", "أناشيد / أغان"], ["children", "أطفال"], ["admire", "يعجب بـ"],
+      ["easy", "سهل"], ["warm words", "كلمات دافئة"], ["still", "ما زال"],
+      ["teach", "يعلم"], ["young people", "الشباب"], ["country", "بلد / وطن"]
+    ],
+    sentences: [
+      ["Sulaiman al-Issa is one of the most loved poets in Syria.", "سليمان العيسى هو أحد أكثر الشعراء المحبوبين في سورية."],
+      ["He was born in 1921 and learned to love Arabic poetry from his father when he was a young boy.", "ولد عام 1921 وتعلم حب الشعر العربي من والده عندما كان صبياً صغيراً."],
+      ["He worked as a teacher in Aleppo for many years and wrote hundreds of bright poems about his homeland, unity, and hope.", "عمل مدرساً في حلب لسنوات طويلة وكتب مئات القصائد المشرقة عن وطنه والوحدة والأمل."],
+      ["He is especially famous for writing joyful songs and poems for children.", "ويشتهر بشكل خاص بكتابة الأناشيد والقصائد المبهجة للأطفال."],
+      ["I admire him because his easy, warm words still teach young people to love their country.", "أنا معجب به لأن كلماته السهلة والدافئة ما زالت تعلم الشباب حب وطنهم."]
+    ]
+  },
+  {
+    id: "a16", book: "wb", num: 4,
+    title: "Advice for people who are going to start a new job.",
+    vocab: [
+      ["advice", "نصيحة"], ["walking into", "دخول"], ["first time", "أول مرة"],
+      ["exciting", "مثير"], ["scary", "مخيف"], ["tip", "نصيحة"],
+      ["carry", "يحمل"], ["notebook", "دفتر صغير"], ["write down", "يدوّن"],
+      ["tasks", "مهام"], ["remember", "يتذكر"], ["coworkers", "زملاء العمل"],
+      ["names", "أسماء"], ["dress", "يرتدي ملابس"], ["neatly", "بترتيب"],
+      ["listen", "يستمع"], ["speak", "يتحدث"], ["check", "يراجع"],
+      ["twice", "مرتين"], ["finishing", "إنهاء"], ["mistake", "خطأ"],
+      ["stay calm", "يبقى هادئاً"], ["admit", "يعترف"], ["honestly", "بأمانة"],
+      ["learn from", "يتعلم من"], ["warm smile", "ابتسامة دافئة"], ["willingness", "رغبة"],
+      ["soon", "قريباً"], ["comfortable", "مرتاح"], ["succeed", "ينجح"]
+    ],
+    sentences: [
+      ["Walking into a new job for the first time feels exciting and a little scary.", "دخول وظيفة جديدة لأول مرة يبدو مثيراً ومخيفاً قليلاً."],
+      ["My first tip is to carry a small notebook to write down new tasks and remember your coworkers' names.", "نصيحتي الأولى هي أن تحمل دفتراً صغيراً لتدوين المهام الجديدة وتذكر أسماء زملائك في العمل."],
+      ["Dress neatly, listen more than you speak, and always check your work twice before finishing.", "ارتد ملابس مرتبة، واستمع أكثر مما تتحدث، وراجع عملك مرتين دائماً قبل إنهائه."],
+      ["If you make a small mistake, stay calm, admit it honestly, and learn from it.", "وإذا ارتكبت خطأً صغيراً، ابق هادئاً، واعترف به بأمانة، وتعلم منه."],
+      ["With a warm smile and a willingness to learn, you will soon feel comfortable and succeed.", "بابتسامة دافئة ورغبة في التعلم، ستشعر قريباً بالراحة وتنجح."]
+    ]
+  },
+  {
+    id: "a17", book: "wb", num: 5,
+    title: "The government efforts in Syria to improve education at schools.",
+    vocab: [
+      ["government", "حكومة"], ["efforts", "جهود"], ["improve", "يحسن"],
+      ["top priority", "أولوية قصوى"], ["prints", "يطبع"], ["textbooks", "كتب مدرسية"],
+      ["millions", "ملايين"], ["updates", "يحدّث"], ["lessons", "دروس"],
+      ["match", "يواكب"], ["modern science", "علوم حديثة"], ["opens", "يفتح"],
+      ["science labs", "مخابر علوم"], ["trains", "يدرب"], ["teachers", "مدرسون"],
+      ["modern methods", "أساليب حديثة"], ["offers", "يقدم"], ["scholarships", "منح دراسية"],
+      ["support", "يدعم"], ["top students", "متفوقون"], ["in addition", "بالإضافة لذلك"],
+      ["evening classes", "صفوف مسائية"], ["adults", "الكبار"], ["studies", "دراسة"],
+      ["despite", "رغم"], ["challenges", "تحديات"], ["learners", "متعلمون"],
+      ["talents", "مواهب"], ["prepare", "يستعد"], ["bright future", "مستقبل مشرق"]
+    ],
+    sentences: [
+      ["Education has always been a top priority in Syria.", "لطالما كان التعليم أولوية قصوى في سورية."],
+      ["Today, the government prints free textbooks for millions of students every year and updates school lessons to match modern science.", "اليوم، تطبع الحكومة كتباً مدرسية مجانية لملايين الطلاب كل عام، وتحدّث الدروس المدرسية لتواكب العلوم الحديثة."],
+      ["It also opens new science labs, trains teachers in modern methods, and offers scholarships to support top students.", "كما تفتح مخابر علوم جديدة، وتدرّب المدرسين على الأساليب الحديثة، وتقدم منحاً دراسية لدعم الطلاب المتفوقين."],
+      ["In addition, evening classes help adults finish their studies and learn new skills.", "وبالإضافة إلى ذلك، تساعد الصفوف المسائية الكبار على إكمال دراستهم وتعلم مهارات جديدة."],
+      ["Despite many challenges, these strong efforts help Syrian learners grow their talents and prepare well for a bright future.", "ورغم التحديات العديدة، تساعد هذه الجهود القوية المتعلمين السوريين على تنمية مواهبهم والاستعداد الجيد لمستقبل مشرق."]
+    ]
+  },
+  {
+    id: "a18", book: "wb", num: 6,
+    title: "Write about a story that actually happened to you or use your imagination to make up a story.",
+    vocab: [
+      ["rainy morning", "صباح ممطر"], ["last month", "الشهر الماضي"], ["found", "وجد"],
+      ["black leather", "جلد أسود"], ["wallet", "محفظة"], ["seat", "مقعد"],
+      ["crowded", "مزدحم"], ["bus", "حافلة"], ["inside", "بداخلها"],
+      ["student card", "بطاقة طالب"], ["amount", "مبلغ"], ["money", "مال"],
+      ["looked for", "بحث عن"], ["owner", "صاحب / مالك"], ["phone number", "رقم هاتف"],
+      ["note", "ورقة صغيرة"], ["called", "اتصل بـ"], ["right away", "فوراً"],
+      ["half an hour", "نصف ساعة"], ["later", "لاحقاً"], ["worried", "قلق"],
+      ["arrived", "وصل"], ["bus stop", "موقف الحافلة"], ["handed", "سلّم"],
+      ["smiled", "ابتسم"], ["relief", "ارتياح"], ["thanked", "شكر"],
+      ["warmly", "بحرارة"], ["honesty", "الأمانة"], ["deep peace", "راحة عميقة"]
+    ],
+    sentences: [
+      ["One rainy morning last month, I found a black leather wallet on the seat of a crowded bus.", "في صباح ممطر من الشهر الماضي، وجدت محفظة جلدية سوداء على مقعد حافلة مزدحمة."],
+      ["Inside, there was a student card and a small amount of money.", "وبداخلها كانت هناك بطاقة طالب ومبلغ صغير من المال."],
+      ["I looked for the owner's phone number on a note inside and called him right away.", "بحثت عن رقم هاتف صاحبها في ورقة صغيرة بداخلها واتصلت به فوراً."],
+      ["Half an hour later, a worried university student arrived at the bus stop.", "وبعد نصف ساعة، وصل طالب جامعي قلق إلى موقف الحافلة."],
+      ["When I handed him the wallet, he smiled with relief and thanked me warmly.", "عندما سلمته المحفظة، ابتسم بارتياح وشكرني بحرارة."],
+      ["That day taught me that honesty brings deep peace.", "علمني ذلك اليوم أن الأمانة تجلب راحة عميقة."]
+    ]
+  },
+  {
+    id: "a19", book: "wb", num: 7,
+    title: "A story you have read or been told.",
+    vocab: [
+      ["child", "طفل"], ["grandmother", "جدة"], ["told", "روت / أخبرت"],
+      ["famous story", "قصة شهيرة"], ["tortoise", "سلحفاة"], ["hare", "أرنب بري"],
+      ["takes place", "تدور أحداثها"], ["sunny", "مشمس"], ["green field", "حقل أخضر"],
+      ["fast", "سريع"], ["laughed at", "سخر من"], ["slow", "بطيء"],
+      ["invited", "دعا"], ["race", "سباق"], ["feeling", "شاعراً"],
+      ["too proud", "مغرور جداً"], ["ran", "ركض"], ["far ahead", "بعيداً للأمام"],
+      ["stopped", "توقف"], ["take a nap", "يأخذ قيلولة"], ["under a tree", "تحت شجرة"],
+      ["meanwhile", "في هذه الأثناء"], ["kept walking", "واصل المشي"], ["step by step", "خطوة بخطوة"],
+      ["crossed", "عبر"], ["finish line", "خط النهاية"], ["first", "أولاً"],
+      ["steady effort", "جهد مستمر"], ["beats", "يهزم"], ["pride", "غرور"]
+    ],
+    sentences: [
+      ["When I was a child, my grandmother told me the famous story of The Tortoise and the Hare.", "عندما كنت طفلاً، روت لي جدتي القصة الشهيرة \"السلحفاة والأرنب\"."],
+      ["The story takes place in a sunny green field.", "تدور أحداث القصة في حقل أخضر مشمس."],
+      ["A fast hare laughed at a slow tortoise and invited him to a race.", "سخر أرنب سريع من سلحفاة بطيئة ودعاها إلى سباق."],
+      ["Feeling too proud, the hare ran far ahead and stopped to take a nap under a tree.", "وبسبب غروره الزائد، ركض الأرنب بعيداً للأمام وتوقف ليأخذ قيلولة تحت شجرة."],
+      ["Meanwhile, the tortoise kept walking step by step without stopping and crossed the finish line first.", "في هذه الأثناء، واصلت السلحفاة المشي خطوة بخطوة دون توقف وعبرت خط النهاية أولاً."],
+      ["This simple story teaches us that steady effort beats pride.", "تعلمنا هذه القصة البسيطة أن الجهد المستمر يهزم الغرور."]
+    ]
+  },
+  {
+    id: "a20", book: "wb", num: 8,
+    title: "The women's role in the Syrian society.",
+    vocab: [
+      ["women", "النساء"], ["important part", "دور مهم"], ["society", "مجتمع"],
+      ["alongside", "إلى جانب"], ["raising", "تربية"], ["educated", "متعلم"],
+      ["kind", "لطيف"], ["generations", "أجيال"], ["lead", "يقود / يدير"],
+      ["businesses", "مشاريع"], ["skilled", "ماهر"], ["engineers", "مهندسات"],
+      ["judges", "قاضيات"], ["run", "يدير / يقود"], ["active", "نشيط"],
+      ["charity teams", "فرق خيرية"], ["traditional", "تقليدي"], ["crafts", "حرف يدوية"],
+      ["arts", "فنون"], ["alive", "حي"], ["creative ideas", "أفكار إبداعية"],
+      ["strong will", "إرادة قوية"], ["families", "عائلات"], ["overcome", "يتجاوز"],
+      ["hard times", "أوقات صعبة"], ["move forward", "يمضي قدماً"], ["equal doors", "أبواب متساوية"],
+      ["valuing", "تقدير"], ["stronger", "أقوى"], ["successful", "ناجح"]
+    ],
+    sentences: [
+      ["Women play a very important part in Syrian society today.", "تلعب النساء دوراً مهماً جداً في المجتمع السوري اليوم."],
+      ["Alongside raising educated and kind generations, Syrian women lead small businesses, work as skilled engineers and judges, and run active charity teams.", "فإلى جانب تربية أجيال متعلمة ولطيفة، تدير النساء السوريات مشاريع صغيرة، ويعملن كمهندسات وقاضيات ماهرات، ويقدن فرقاً خيرية نشيطة."],
+      ["Many women also keep traditional crafts and arts alive in cities and villages.", "كما تحافظ الكثير من النساء على الحرف والفنون التقليدية حية في المدن والقرى."],
+      ["Their creative ideas and strong will help families overcome hard times and move forward.", "وتساعد أفكارهن الإبداعية وإرادتهن القوية العائلات على تجاوز الأوقات الصعبة والمضي قدماً."],
+      ["In my opinion, opening equal doors for women and valuing their daily work makes our whole country stronger and more successful.", "برأيي، فتح أبواب متساوية للنساء وتقدير عملهن اليومي يجعل بلدنا كله أقوى وأكثر نجاحاً."]
+    ]
+  },
+  {
+    id: "a21", book: "wb", num: 9,
+    title: "The importance of law in people's lives.",
+    vocab: [
+      ["importance", "أهمية"], ["law", "القانون"], ["big role", "دور كبير"],
+      ["smooth", "سلس"], ["fair", "عادل"], ["clear laws", "قوانين واضحة"],
+      ["protect", "يحمي"], ["workers", "عمال"], ["wages", "أجور"],
+      ["ensure", "يضمن"], ["shops", "متاجر"], ["safe", "آمن"],
+      ["loud noise", "ضجيج عال"], ["late at night", "آخر الليل"], ["trade", "تجارة"],
+      ["honest", "أمين"], ["guard", "يحرس / يحمي"], ["weak people", "الضعفاء"],
+      ["unfair", "غير عادل"], ["treatment", "معاملة"], ["without", "بدون"],
+      ["daily tasks", "مهام يومية"], ["driving", "القيادة"], ["buying goods", "شراء بضائع"],
+      ["stressful", "مرهق"], ["risky", "خطير"], ["following", "اتباع"],
+      ["peace of mind", "راحة البال"], ["citizens", "مواطنون"], ["comfort", "راحة"]
+    ],
+    sentences: [
+      ["Law plays a big role in keeping daily life smooth and fair.", "يلعب القانون دوراً كبيراً في إبقاء الحياة اليومية سلسة وعادلة."],
+      ["Clear laws protect workers' wages, ensure that food in shops is safe and clean, and stop loud noise late at night.", "تحمي القوانين الواضحة أجور العمال، وتضمن أن الطعام في المتاجر آمن ونظيف، وتوقف الضجيج العالي في وقت متأخر من الليل."],
+      ["They also make trade honest and guard weak people from unfair treatment.", "كما تجعل التجارة أمينة وتحمي الضعفاء من المعاملة غير العادلة."],
+      ["Without laws, simple daily tasks like driving or buying goods would become stressful and risky.", "وبدون قوانين ستصبح المهام اليومية البسيطة مثل القيادة أو شراء البضائع مرهقة وخطيرة."],
+      ["In my opinion, following the law gives everyone peace of mind and helps all citizens live together in comfort.", "برأيي، اتباع القانون يمنح الجميع راحة البال ويساعد جميع المواطنين على العيش معاً براحة."]
+    ]
+  },
+  {
+    id: "a22", book: "wb", num: 10,
+    title: "Many people visit your country, but they don't know a lot about it. Write an article to help them be culturally aware of your country.",
+    vocab: [
+      ["visit", "يزور"], ["culturally", "ثقافياً"], ["aware", "واع / مدرك"],
+      ["knowing", "معرفة"], ["local customs", "عادات محلية"], ["trip", "رحلة"],
+      ["wonderful", "رائع"], ["greet", "يحيي"], ["handshake", "مصافحة"],
+      ["offering", "تقديم"], ["sweet tea", "شاي حلو"], ["Arabic coffee", "قهوة عربية"],
+      ["guests", "ضيوف"], ["right away", "فوراً"], ["entering", "دخول"],
+      ["family homes", "منازل عائلات"], ["polite", "مهذب / أدب"], ["remove", "يخلع"],
+      ["shoes", "حذاء"], ["door", "باب"], ["visitors", "زوار"],
+      ["modestly", "باحتشام"], ["holy places", "أماكن مقدسة"], ["respect", "يحترم"],
+      ["prayer times", "أوقات الصلاة"], ["famous dishes", "أطباق شهيرة"], ["local sweets", "حلويات محلية"],
+      ["truly", "حقاً"], ["welcoming", "مرحب"], ["culture", "ثقافة"]
+    ],
+    sentences: [
+      ["If you visit Syria, knowing a few local customs will make your trip wonderful.", "إذا زرت سورية، فإن معرفة بعض العادات المحلية ستجعل رحلتك رائعة."],
+      ["Syrians greet each other with a warm handshake and love offering sweet tea or Arabic coffee to guests right away.", "يحيي السوريون بعضهم بمصافحة دافئة ويحبون تقديم الشاي الحلو أو القهوة العربية للضيوف فوراً."],
+      ["When entering some family homes, it is polite to remove your shoes at the door.", "وعند دخول بعض منازل العائلات من الأدب خلع الحذاء عند الباب."],
+      ["Visitors should also dress modestly in holy places and respect quiet prayer times.", "كما يجب على الزوار ارتداء ملابس محتشمة في الأماكن المقدسة واحترام أوقات الصلاة الهادئة."],
+      ["Be sure to try famous dishes like kibbeh and local sweets to truly enjoy our rich, welcoming culture.", "احرص على تجربة الأطباق الشهيرة مثل الكبة والحلويات المحلية لتستمتع حقاً بثقافتنا الغنية والمرحبة."]
+    ]
+  },
+  {
+    id: "a23", book: "wb", num: 11,
+    title: "Write a composition about any literary book you have read.",
+    vocab: [
+      ["literary book", "كتاب أدبي"], ["last summer", "الصيف الماضي"], ["read", "قرأ"],
+      ["great book", "كتاب رائع"], ["called", "يُدعى"], ["tells", "يحكي"],
+      ["young sailor", "بحار شاب"], ["ship", "سفينة"], ["sinks", "تغرق"],
+      ["during", "خلال"], ["strong storm", "عاصفة قوية"], ["alone", "وحيد"],
+      ["quiet island", "جزيرة هادئة"], ["give up", "يستسلم"], ["builds", "يبني"],
+      ["safe shelter", "مأوى آمن"], ["grows", "يزرع"], ["own food", "طعامه بنفسه"],
+      ["useful tools", "أدوات مفيدة"], ["wood", "خشب"], ["years later", "بعد سنوات"],
+      ["meets", "يلتقي بـ"], ["kind friend", "صديق طيب"], ["named", "يدعى"],
+      ["enjoyed", "استمتع"], ["shows", "يوضح"], ["patience", "الصبر"],
+      ["smart thinking", "تفكير ذكي"], ["hope", "الأمل"], ["survive", "ينجو"]
+    ],
+    sentences: [
+      ["Last summer, I read a great book called Robinson Crusoe by Daniel Defoe.", "في الصيف الماضي، قرأت كتاباً رائعاً يُدعى \"روبنسون كروزو\" للكاتب دانيال ديفو."],
+      ["It tells the story of a young sailor whose ship sinks during a strong storm.", "يحكي قصة بحار شاب تغرق سفينته خلال عاصفة قوية."],
+      ["Alone on a quiet island, Crusoe does not give up.", "ووحيداً على جزيرة هادئة، لا يستسلم كروزو."],
+      ["He builds a safe shelter, grows his own food, and makes useful tools from wood.", "فهو يبني مأوى آمناً، ويزرع طعامه بنفسه، ويصنع أدوات مفيدة من الخشب."],
+      ["Years later, he meets a kind friend named Friday.", "وبعد سنوات، يلتقي بصديق طيب يدعى \"فرايداي\"."],
+      ["I really enjoyed this book because it shows how patience, smart thinking, and hope help us survive hard times.", "استمتعت بهذا الكتاب كثيراً لأنه يوضح كيف يساعدنا الصبر والتفكير الذكي والأمل على النجاة في الأوقات الصعبة."]
+    ]
+  },
+  {
+    id: "a24", book: "wb", num: 12,
+    title: "\"Beauty is in the eye of the beholder.\" Write a paragraph using the following prompts: the beauty of music/art/nature/ etc. in different cultures - your preference and justification.",
+    vocab: [
+      ["beauty", "الجمال"], ["beholder", "الناظر"], ["truly", "حقاً"],
+      ["culture", "ثقافة"], ["differently", "بشكل مختلف"], ["find", "يجد"],
+      ["tall", "عال / طويل"], ["old buildings", "مبان قديمة"], ["while", "بينما"],
+      ["admire", "يعجب بـ"], ["colorful", "ملون"], ["handmade", "مصنوع يدوياً"],
+      ["carpets", "سجاد"], ["quiet gardens", "حدائق هادئة"], ["personally", "شخصياً"],
+      ["greatest", "أعظم"], ["music", "الموسيقى"], ["whether", "سواء"],
+      ["soft sound", "صوت ناعم"], ["Arabic oud", "العود العربي"], ["calm", "هادئ"],
+      ["piano song", "معزوفة بيانو"], ["speaks", "يخاطب"], ["directly", "مباشرة"],
+      ["without", "بدون"], ["gentle tunes", "ألحان هادئة"], ["washes away", "يزيل / يغسل"],
+      ["tiredness", "تعب"], ["lifts mood", "يحسن المزاج"], ["brings together", "يجمع معاً"]
+    ],
+    sentences: [
+      ["Beauty is truly in the eye of the beholder, and every culture sees it differently.", "الجمال حقاً في عين الناظر، وكل ثقافة تراه بشكل مختلف."],
+      ["Some people find beauty in tall old buildings, while others admire colorful handmade carpets or quiet gardens.", "يجد بعض الناس الجمال في المباني القديمة العالية، بينما يعجب آخرون بالسجاد اليدوي الملون أو الحدائق الهادئة."],
+      ["Personally, I find the greatest beauty in music.", "شخصياً، أجد أعظم جمال في الموسيقى."],
+      ["Whether it is the soft sound of an Arabic oud or a calm piano song, music speaks directly to the heart without needing words.", "سواء كان الصوت الناعم للعود العربي أو معزوفة بيانو هادئة، تخاطب الموسيقى القلب مباشرة دون الحاجة إلى كلمات."],
+      ["Listening to gentle tunes washes away my tiredness, lifts my mood, and brings people together.", "الاستماع إلى الألحان الهادئة يزيل تعبي، ويحسّن مزاجي، ويجمع الناس معاً."]
+    ]
+  }
+];
+
+
+const GOLDEN_LINKS = [
+  { cat: "intro", catAr: "مقدمة", en: "Nowadays,", ar: "في الوقت الحاضر،", ex: "Nowadays, modern tools shape how we study." },
+  { cat: "intro", catAr: "مقدمة", en: "It is widely believed that", ar: "من المعتقد على نطاق واسع أن", ex: "It is widely believed that reading builds wisdom." },
+  { cat: "intro", catAr: "مقدمة", en: "There is no doubt that", ar: "لا شك أن", ex: "There is no doubt that health is precious." },
+  { cat: "intro", catAr: "مقدمة", en: "In recent years,", ar: "في السنوات الأخيرة،", ex: "In recent years, new habits have spread fast." },
+  { cat: "intro", catAr: "مقدمة", en: "One of the key topics today is", ar: "من أبرز القضايا اليوم", ex: "One of the key topics today is clean energy." },
+  { cat: "add", catAr: "إضافة", en: "In addition to this,", ar: "بالإضافة إلى ذلك،", ex: "In addition to this, teamwork builds trust." },
+  { cat: "add", catAr: "إضافة", en: "Furthermore,", ar: "علاوة على ذلك،", ex: "Furthermore, daily review improves memory." },
+  { cat: "add", catAr: "إضافة", en: "Moreover,", ar: "فضلاً عن ذلك،", ex: "Moreover, good habits save time and effort." },
+  { cat: "add", catAr: "إضافة", en: "Also,", ar: "أيضاً،", ex: "Also, kind words encourage others." },
+  { cat: "example", catAr: "أمثلة", en: "For example,", ar: "على سبيل المثال،", ex: "For example, walking short distances keeps us fit." },
+  { cat: "example", catAr: "أمثلة", en: "For instance,", ar: "على سبيل المثال،", ex: "For instance, fresh fruit supports daily energy." },
+  { cat: "example", catAr: "أمثلة", en: "Such as", ar: "مثل", ex: "Useful habits such as reading help us grow." },
+  { cat: "contrast", catAr: "تباين", en: "However,", ar: "ومع ذلك،", ex: "However, overuse can cause stress." },
+  { cat: "contrast", catAr: "تباين", en: "On the other hand,", ar: "من ناحية أخرى،", ex: "On the other hand, some tasks need care." },
+  { cat: "contrast", catAr: "تباين", en: "Although", ar: "على الرغم من أن", ex: "Although challenges exist, hope stays strong." },
+  { cat: "contrast", catAr: "تباين", en: "Whereas", ar: "بينما", ex: "Some prefer books, whereas others use screens." },
+  { cat: "result", catAr: "نتيجة وخاتمة", en: "Therefore,", ar: "لذلك،", ex: "Therefore, we should plan our work wisely." },
+  { cat: "result", catAr: "نتيجة وخاتمة", en: "As a result,", ar: "ونتيجة لذلك،", ex: "As a result, students feel more confident." },
+  { cat: "result", catAr: "نتيجة وخاتمة", en: "In conclusion,", ar: "في الختام،", ex: "In conclusion, steady effort brings success." },
+  { cat: "result", catAr: "نتيجة وخاتمة", en: "Simply put,", ar: "ببساطة،", ex: "Simply put, small steps lead to big results." }
+];
+
+
+const GL_CATS = [
+  { id: "all", label: "الكل" },
+  { id: "intro", label: "مقدمة" },
+  { id: "add", label: "إضافة" },
+  { id: "example", label: "أمثلة" },
+  { id: "contrast", label: "تباين" },
+  { id: "result", label: "نتيجة وخاتمة" }
+];
+
+
+const ICO = {
+  sun: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line></svg>',
+  moon: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>',
+  volOn: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>',
+  volOff: '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>',
+  starOff: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>',
+  starOn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>'
+};
+
+
+let state = {
+  theme: "light",
+  font: "md",
+  sound: true,
+  stream: "science",
+  filter: "all",
+  glCat: "all",
+  progress: {},
+  favs: [],
+  history: []
+};
+
+
+let currentTopic = null;
+let currentHide = 0;
+let gamePool = [];
+let gameTarget = [];
+let simSec = 30 * 60;
+let simTimer = null;
+let imgs = {
+  topic: { base64: null, mime: "image/jpeg" },
+  standalone: { base64: null, mime: "image/jpeg" },
+  sim: { base64: null, mime: "image/jpeg" }
+};
+let ttsQueue = [];
+let ttsAudio = null;
+let audioCtx = null;
+let toastTimer = null;
+
+
+function $(id) { return document.getElementById(id); }
+function esc(s) {
+  return String(s || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) state = { ...state, ...JSON.parse(raw) };
+  } catch (e) {}
+}
+
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      theme: state.theme,
+      font: state.font,
+      sound: state.sound,
+      stream: state.stream,
+      filter: state.filter,
+      glCat: state.glCat,
+      progress: state.progress,
+      favs: state.favs,
+      history: state.history.slice(0, 30)
+    }));
+  } catch (e) {}
+}
+
+
+function showToast(msg) {
+  const el = $("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 2300);
+}
+
+
+function playSfx(type) {
+  if (!state.sound) return;
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    if (!audioCtx) audioCtx = new AC();
+    if (audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+    const now = audioCtx.currentTime;
+    const tone = (f, dur, vol, wave, delay) => {
+      const o = audioCtx.createOscillator();
+      const g = audioCtx.createGain();
+      o.type = wave || "sine";
+      o.frequency.setValueAtTime(f, now + (delay || 0));
+      g.gain.setValueAtTime(vol || 0.07, now + (delay || 0));
+      g.gain.exponentialRampToValueAtTime(0.001, now + (delay || 0) + dur);
+      o.connect(g);
+      g.connect(audioCtx.destination);
+      o.start(now + (delay || 0));
+      o.stop(now + (delay || 0) + dur);
+    };
+    if (type === "tap") tone(540, 0.05, 0.05, "sine", 0);
+    else if (type === "ok") { tone(587, 0.08, 0.08, "triangle", 0); tone(880, 0.12, 0.08, "triangle", 0.08); }
+    else if (type === "bad") tone(210, 0.14, 0.09, "sawtooth", 0);
+    else if (type === "win") {
+      [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.12, 0.09, "triangle", i * 0.08));
+    }
+  } catch (e) {}
+}
+
+
+function launchConfetti() {
+  const canvas = $("confettiCanvas");
+  const ctx = canvas.getContext("2d");
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  const cols = ["#5b1363", "#149e93", "#f59e0b", "#10b981", "#9b4dca"];
+  const ps = Array.from({ length: 75 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -15 - Math.random() * 100,
+    r: 4 + Math.random() * 4,
+    dx: (Math.random() - 0.5) * 4,
+    dy: 3 + Math.random() * 4,
+    c: cols[Math.floor(Math.random() * cols.length)]
+  }));
+  let n = 0;
+  function step() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ps.forEach(p => {
+      p.x += p.dx; p.y += p.dy;
+      ctx.fillStyle = p.c;
+      ctx.fillRect(p.x, p.y, p.r * 1.6, p.r);
+    });
+    if (++n < 95) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, canvas.width, canvas.height);
+  }
+  step();
+}
+
+
+function celebrate(msg) {
+  playSfx("win");
+  launchConfetti();
+  showToast(msg);
+}
+
+
+function stopSpeak() {
+  ttsQueue = [];
+  if (ttsAudio) {
+    ttsAudio.onended = null;
+    ttsAudio.onerror = null;
+    ttsAudio.pause();
+    ttsAudio = null;
+  }
+  if ("speechSynthesis" in window) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+}
+
+
+function nextTts(slow) {
+  if (!ttsQueue.length) { ttsAudio = null; return; }
+  const chunk = ttsQueue.shift();
+  const url = `${WORKER_URL}/tts?text=${encodeURIComponent(chunk)}&slow=${slow ? "1" : "0"}`;
+  const a = new Audio(url);
+  ttsAudio = a;
+  a.onended = () => nextTts(slow);
+  a.onerror = () => {
+    if ("speechSynthesis" in window) {
+      try {
+        const u = new SpeechSynthesisUtterance(chunk);
+        u.lang = "en-US";
+        u.rate = slow ? 0.75 : 1.0;
+        u.onend = () => nextTts(slow);
+        window.speechSynthesis.speak(u);
+        return;
+      } catch (e) {}
+    }
+    nextTts(slow);
+  };
+  a.play().catch(() => a.onerror());
+}
+
+
+function speakEn(txt, rate = 1.0) {
+  const clean = String(txt || "").replace(/\s+/g, " ").trim();
+  if (!clean) return;
+  stopSpeak();
+  const slow = rate < 0.9;
+  const sents = clean.match(/[^.!?]+[.!?]+|[^.!?]+$/g) || [clean];
+  const chunks = [];
+  sents.forEach(s => {
+    const t = s.trim();
+    for (let i = 0; i < t.length; i += 175) chunks.push(t.slice(i, i + 175));
+  });
+  ttsQueue = chunks;
+  nextTts(slow);
+}
+
+
+function speakFullTopic(rate = 1.0) {
+  if (!currentTopic) return;
+  playSfx("tap");
+  speakEn(currentTopic.sentences.map(s => s[0]).join(" "), rate);
+  showToast(rate < 1 ? "قراءة بطيئة 🐢" : "جاري النطق MP3 🔊");
+}
+
+
+function applyUI() {
+  document.documentElement.setAttribute("data-theme", state.theme);
+  document.documentElement.setAttribute("data-font", state.font);
+  $("btnTheme").innerHTML = state.theme === "dark" ? ICO.sun : ICO.moon;
+  $("btnSoundToggle").innerHTML = state.sound ? ICO.volOn : ICO.volOff;
+  $("btnSoundToggle").classList.toggle("on", state.sound);
+  $("btnFontToggle").textContent = state.font === "lg" ? "ع+" : (state.font === "sm" ? "ع-" : "ع");
+
+
+  const isArts = state.stream === "arts";
+  const maxScore = isArts ? 60 : 50;
+  const branchAr = isArts ? "الفرع الأدبي" : "الفرع العلمي";
+  $("segSci").classList.toggle("active", !isArts);
+  $("segLit").classList.toggle("active", isArts);
+  $("subBrand").textContent = `${branchAr} • العلامة من ${maxScore}`;
+  $("heroChip").textContent = `العلامة العظمى: ${maxScore} درجة`;
+  $("sgMaxTag").textContent = `العلامة من ${maxScore}`;
+  $("simMaxDisp").textContent = String(maxScore);
+}
+
+
+function toggleTheme() {
+  playSfx("tap");
+  state.theme = state.theme === "dark" ? "light" : "dark";
+  saveState();
+  applyUI();
+}
+
+
+function cycleFont() {
+  playSfx("tap");
+  const arr = ["sm", "md", "lg"];
+  state.font = arr[(arr.indexOf(state.font) + 1) % arr.length];
+  saveState();
+  applyUI();
+  showToast("تم تغيير حجم الخط");
+}
+
+
+function toggleSound() {
+  state.sound = !state.sound;
+  saveState();
+  applyUI();
+  if (state.sound) playSfx("tap");
+  showToast(state.sound ? "تم تفعيل الأصوات" : "تم كتم الأصوات");
+}
+
+
+function goTab(tab) {
+  playSfx("tap");
+  stopSpeak();
+  if (tab !== "exam") { clearInterval(simTimer); simTimer = null; }
+  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+  document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+  $("v-" + tab).classList.add("active");
+  $("nav-" + tab).classList.add("active");
+
+
+  if (tab === "home") renderHome();
+  else if (tab === "topics") { $("topicDetailWrap").classList.add("view-hidden"); $("topicsListWrap").classList.remove("view-hidden"); renderTopics(); }
+  else if (tab === "grader") { fillPresets("sgPresetSel"); updateMeter("sgEssay", "sgWcLbl", "sgBarFill"); }
+  else if (tab === "exam") { fillPresets("simPresetSel"); renderGoldenLinks(); updateSimMeter(); updateSimClock(); }
+  else if (tab === "history") renderHistory();
+}
+
+
+function setStream(tr) {
+  stopSpeak();
+  state.stream = tr;
+  saveState();
+  applyUI();
+  fillPresets("sgPresetSel");
+  fillPresets("simPresetSel");
+  renderHome();
+  renderTopics();
+}
+
+
+function getList() {
+  return state.stream === "arts" ? ARTS_TOPICS : SCIENCE_TOPICS;
+}
+
+
+function renderHome() {
+  const list = getList();
+  let mastered = 0, studying = 0;
+  list.forEach(t => {
+    if (state.progress[t.id] === "mastered") mastered++;
+    else if (state.progress[t.id] === "studying") studying++;
+  });
+  const pct = list.length ? Math.round((mastered / list.length) * 100) : 0;
+  $("heroTitle").textContent = `أنجزت ${mastered} من ${list.length} موضوع`;
+  $("ringPct").textContent = `${pct}%`;
+  $("ringCircle").style.strokeDashoffset = String(207.3 - (207.3 * pct / 100));
+  $("stMaster").textContent = mastered;
+  $("stStudy").textContent = studying;
+  $("stHist").textContent = state.history.length;
+}
+
+
+function setFilter(f, btn) {
+  playSfx("tap");
+  state.filter = f;
+  saveState();
+  document.querySelectorAll("#filterPills .fp-chip").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderTopics();
+}
+
+
+function renderTopics() {
+  const q = ($("searchInput").value || "").trim().toLowerCase();
+  const list = getList().filter(t => {
+    if (state.filter === "sb" && t.book !== "sb") return false;
+    if (state.filter === "wb" && t.book !== "wb") return false;
+    if (state.filter === "fav" && !state.favs.includes(t.id)) return false;
+    if (state.filter === "todo" && state.progress[t.id] === "mastered") return false;
+    if (q) return t.title.toLowerCase().includes(q) || t.sentences.some(s => s[1].includes(q));
+    return true;
+  });
+
+
+  if (!list.length) {
+    $("topicsContainer").innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-weight:800">لا توجد مواضيع مطابقة.</div>`;
+    return;
+  }
+
+
+  const drawGroup = (head, arr, cOffset) => {
+    if (!arr.length) return "";
+    let h = `<div class="sec-divider">${head} (${arr.length})</div>`;
+    arr.forEach((t, i) => {
+      const st = state.progress[t.id] || "new";
+      const isM = st === "mastered";
+      const isF = state.favs.includes(t.id);
+      h += `
+        <div class="topic-card ${isM ? "mastered" : ""}" onclick="openTopic('${t.id}')">
+          <div class="t-badge t-c${(i + cOffset) % 4}">${t.num}</div>
+          <div class="t-body">
+            <div class="t-title">${esc(t.title)}</div>
+            <div class="t-meta">
+              <span class="tag ${isM ? "ok" : ""}">${isM ? "متقن ✓" : (st === "studying" ? "قيد الحفظ" : "جديد")}</span>
+              <span>${t.sentences.length} جمل</span>
+              <span>• ${t.vocab.length} مفردة</span>
+            </div>
+          </div>
+          <button class="icon-btn ${isF ? "on" : ""}" onclick="event.stopPropagation();toggleFav('${t.id}')">${isF ? ICO.starOn : ICO.starOff}</button>
+        </div>`;
+    });
+    return h;
+  };
+
+
+  $("topicsContainer").innerHTML =
+    drawGroup("الكتاب الأول (Students' Book)", list.filter(x => x.book === "sb"), 0) +
+    drawGroup("الكتاب الثاني (Work Book)", list.filter(x => x.book === "wb"), 2);
+}
+
+
+function toggleFav(id) {
+  playSfx("tap");
+  const idx = state.favs.indexOf(id);
+  if (idx > -1) state.favs.splice(idx, 1);
+  else state.favs.push(id);
+  saveState();
+  renderTopics();
+  if (currentTopic && currentTopic.id === id) updateDetailFav();
+}
+
+
+function toggleCurrentFav() {
+  if (currentTopic) toggleFav(currentTopic.id);
+}
+
+
+function updateDetailFav() {
+  if (!currentTopic) return;
+  const on = state.favs.includes(currentTopic.id);
+  $("btnDetailFav").innerHTML = on ? ICO.starOn : ICO.starOff;
+  $("btnDetailFav").classList.toggle("on", on);
+}
+
+
+function openTopic(id) {
+  playSfx("tap");
+  const found = getList().find(t => t.id === id);
+  if (!found) return;
+  currentTopic = found;
+  if (!state.progress[id]) { state.progress[id] = "studying"; saveState(); }
+
+
+  $("topicsListWrap").classList.add("view-hidden");
+  $("topicDetailWrap").classList.remove("view-hidden");
+  window.scrollTo({ top: 0, behavior: "smooth" });
+
+
+  $("tdBookTag").textContent = `${found.book.toUpperCase()} • موضوع ${found.num}`;
+  $("tdTitle").textContent = found.title;
+  updateDetailFav();
+
+
+  renderVocab();
+  currentHide = 0;
+  document.querySelectorAll("#hideSeg .fp-chip").forEach((b, i) => b.classList.toggle("active", i === 0));
+  renderStudy();
+  initGame();
+
+
+  $("tdAiTitle").value = found.title;
+  $("tdAiEssay").value = "";
+  updateMeter("tdAiEssay", "tdWcLbl", "tdBarFill");
+  clearImg("topic");
+  $("tdAiRes").classList.add("view-hidden");
+  switchTopicSub("vocab");
+}
+
+
+function closeTopicDetail() {
+  playSfx("tap");
+  stopSpeak();
+  $("topicDetailWrap").classList.add("view-hidden");
+  $("topicsListWrap").classList.remove("view-hidden");
+  renderHome();
+  renderTopics();
+}
+
+
+function markTopicMastered() {
+  if (!currentTopic) return;
+  state.progress[currentTopic.id] = "mastered";
+  saveState();
+  renderHome();
+  renderTopics();
+  celebrate("تم تمييز الموضوع كمتقن ✓");
+}
+
+
+function switchTopicSub(sub) {
+  playSfx("tap");
+  stopSpeak();
+  document.querySelectorAll("#tdSubSeg .sub-btn").forEach(b => b.classList.toggle("active", b.dataset.sub === sub));
+  ["vocab", "study", "game", "ai"].forEach(k => $("td-" + k).classList.toggle("view-hidden", k !== sub));
+}
+
+
+function renderVocab() {
+  $("tdVocabGrid").innerHTML = currentTopic.vocab.map(([en, ar]) => `
+    <div class="vcard" onclick="playSfx('tap');speakEn('${en.replace(/'/g, "\\'")}',0.9)">
+      <b class="en">${esc(en)}</b>
+      <span>${esc(ar)}</span>
+    </div>`).join("");
+}
+
+
+function setHideLevel(lvl, btn) {
+  playSfx("tap");
+  currentHide = lvl;
+  document.querySelectorAll("#hideSeg .fp-chip").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  renderStudy();
+}
+
+
+function maskLine(sent, lvl) {
+  if (lvl === 0) return esc(sent);
+  return sent.split(" ").map((w, i) => {
+    const hide = lvl === 100 || (lvl === 50 && i % 2 === 1) || (lvl === 25 && i % 4 === 2);
+    if (hide && w.replace(/[^a-zA-Z]/g, "").length > 1) {
+      return `<span class="mask-w" onclick="this.classList.toggle('rev');playSfx('tap')">${esc(w)}</span>`;
+    }
+    return esc(w);
+  }).join(" ");
+}
+
+
+function renderStudy() {
+  $("tdSentences").innerHTML = currentTopic.sentences.map(([en, ar], i) => `
+    <div class="sent-card">
+      <div class="sent-top">
+        <span class="sent-num">${i + 1}</span>
+        <button class="btn btn-soft btn-sm" onclick="playSfx('tap');speakEn('${en.replace(/'/g, "\\'")}',0.92)">🔊 نطق</button>
+      </div>
+      <div class="sent-en">${maskLine(en, currentHide)}</div>
+      <div class="sent-ar">${esc(ar)}</div>
+    </div>`).join("");
+}
+
+
+function initGame() {
+  const arr = currentTopic.sentences.map((s, idx) => ({ idx, txt: s[0] }));
+  gamePool = [...arr].sort(() => Math.random() - 0.5);
+  if (gamePool.length > 1 && gamePool.every((x, i) => x.idx === i)) {
+    [gamePool[0], gamePool[1]] = [gamePool[1], gamePool[0]];
+  }
+  gameTarget = [];
+  $("gameFb").textContent = "";
+  drawGame();
+}
+
+
+function drawGame() {
+  $("gameTarget").innerHTML = gameTarget.length
+    ? gameTarget.map((x, i) => `<div class="game-item" onclick="backToPool(${i})"><strong>${i + 1}.</strong> ${esc(x.txt)}</div>`).join("")
+    : `<div style="text-align:center;color:var(--muted);font-size:12px;padding:8px">اضغط على الجمل بالأسفل لتكوين الترتيب...</div>`;
+
+
+  $("gamePool").innerHTML = gamePool.length
+    ? gamePool.map((x, i) => `<div class="game-item" onclick="moveToTarget(${i})">${esc(x.txt)}</div>`).join("")
+    : `<div style="text-align:center;color:var(--ok);font-size:12px;font-weight:800;padding:6px">اكتملت الجمل! اضغط تحقق من الترتيب.</div>`;
+}
+
+
+function moveToTarget(i) { playSfx("tap"); gameTarget.push(gamePool.splice(i, 1)[0]); $("gameFb").textContent = ""; drawGame(); }
+function backToPool(i) { playSfx("tap"); gamePool.push(gameTarget.splice(i, 1)[0]); $("gameFb").textContent = ""; drawGame(); }
+
+
+function checkGameOrder() {
+  const fb = $("gameFb");
+  if (gameTarget.length < currentTopic.sentences.length) {
+    playSfx("bad"); fb.style.color = "var(--amber)"; fb.textContent = "رتّب جميع الجمل أولاً."; return;
+  }
+  const els = document.querySelectorAll("#gameTarget .game-item");
+  let okAll = true;
+  gameTarget.forEach((x, i) => {
+    if (x.idx === i) els[i].classList.add("correct");
+    else { els[i].classList.add("wrong"); okAll = false; }
+  });
+  if (okAll) { fb.style.color = "var(--ok)"; fb.textContent = "ممتاز! الترتيب صحيح 100%"; celebrate("ترتيب صحيح 100% 🎉"); }
+  else { playSfx("bad"); fb.style.color = "var(--bad)"; fb.textContent = "بعض الجمل بحاجة لتعديل الترتيب."; }
+}
+
+
+function fillPresets(selId) {
+  const sel = $(selId);
+  sel.innerHTML = `<option value="">-- اختر موضوعاً جاهزاً للتدرب أو اكتب عنواناً حراً --</option>` +
+    getList().map(t => `<option value="${esc(t.title)}">${t.num}. ${esc(t.title)}</option>`).join("");
+}
+
+
+function applyPreset(selId, inpId) {
+  const v = $(selId).value;
+  if (v) $(inpId).value = v;
+}
+
+
+function wordCnt(s) {
+  const t = String(s || "").trim();
+  return t ? t.split(/\s+/).length : 0;
+}
+
+
+function updateMeter(areaId, lblId, barId) {
+  const c = wordCnt($(areaId).value);
+  $(lblId).textContent = `${c} / 80 كلمة`;
+  $(barId).style.width = `${Math.min(100, Math.round((c / 80) * 100))}%`;
+}
+
+
+function updateSimMeter() {
+  const c = wordCnt($("simEssay").value);
+  $("simWcDisp").textContent = `${c} / 80`;
+  $("simBarFill").style.width = `${Math.min(100, Math.round((c / 80) * 100))}%`;
+}
+
+
+function updateSimClock() {
+  const m = String(Math.floor(Math.max(0, simSec) / 60)).padStart(2, "0");
+  const s = String(Math.max(0, simSec) % 60).padStart(2, "0");
+  $("simTimeDisp").textContent = `${m}:${s}`;
+}
+
+
+function setSimMins(mins, btn) {
+  playSfx("tap");
+  clearInterval(simTimer); simTimer = null;
+  $("btnSimToggle").textContent = "بدء العدّاد";
+  simSec = mins * 60;
+  document.querySelectorAll("#v-exam .fp-chip").forEach(b => b.classList.remove("active"));
+  if (btn) btn.classList.add("active");
+  updateSimClock();
+}
+
+
+function toggleSimTimer() {
+  playSfx("tap");
+  if (simTimer) {
+    clearInterval(simTimer); simTimer = null;
+    $("btnSimToggle").textContent = "استئناف";
+    return;
+  }
+  if (simSec <= 0) simSec = 30 * 60;
+  $("btnSimToggle").textContent = "إيقاف مؤقت";
+  simTimer = setInterval(() => {
+    simSec--;
+    updateSimClock();
+    if (simSec <= 0) {
+      clearInterval(simTimer); simTimer = null;
+      $("btnSimToggle").textContent = "بدء العدّاد";
+      playSfx("bad");
+      showToast("انتهى وقت المحاكي! أرسل ورقتك للتصحيح.");
+    }
+  }, 1000);
+}
+
+
+function resetSimTimer() {
+  playSfx("tap");
+  clearInterval(simTimer); simTimer = null;
+  $("btnSimToggle").textContent = "بدء العدّاد";
+  simSec = 30 * 60;
+  updateSimClock();
+}
+
+
+// ===== معالجة الصور بدون تعليق الجهاز + قراءة النص محلياً =====
+let ocrWorkerInstance = null;
+let ocrCancelFlag = false;
+
+function cancelOcrJob() {
+  ocrCancelFlag = true;
+  if (ocrWorkerInstance) {
+    try { ocrWorkerInstance.terminate(); } catch (e) {}
+    ocrWorkerInstance = null;
+  }
+  ["tdOcrNote", "sgOcrNote", "simOcrNote"].forEach(id => {
+    const el = $(id);
+    if (el && !el.classList.contains("view-hidden")) {
+      el.textContent = "تم إيقاف قراءة الصورة. يمكنك كتابة النص أو تعديله يدوياً.";
+    }
+  });
+  showToast("تم إيقاف قراءة الصورة");
+}
+
+function downscaleImageToBlob(file, maxDim = 960) {
+  return new Promise((resolve, reject) => {
+    const objUrl = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        let w = img.naturalWidth || img.width;
+        let h = img.naturalHeight || img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+          else { w = Math.round(w * maxDim / h); h = maxDim; }
+        }
+        const cv = document.createElement("canvas");
+        cv.width = w;
+        cv.height = h;
+        const ctx = cv.getContext("2d", { willReadFrequently: true });
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = "medium";
+        ctx.drawImage(img, 0, 0, w, h);
+
+        // تحسين تباين خفيف وسريع للوضوح
+        try {
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          for (let i = 0; i < d.length; i += 4) {
+            const gray = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
+            const boosted = gray < 135 ? Math.max(0, gray * 0.85) : Math.min(255, gray * 1.12);
+            d[i] = d[i + 1] = d[i + 2] = boosted;
+          }
+          ctx.putImageData(imgData, 0, 0);
+        } catch (pixErr) {}
+
+        URL.revokeObjectURL(objUrl);
+        cv.toBlob(blob => {
+          if (!blob) { reject(new Error("فشل ضغط الصورة")); return; }
+          const previewUrl = URL.createObjectURL(blob);
+          resolve({ blob, previewUrl });
+        }, "image/jpeg", 0.82);
+      } catch (err) {
+        URL.revokeObjectURL(objUrl);
+        reject(err);
+      }
+    };
+    img.onerror = () => {
+      URL.revokeObjectURL(objUrl);
+      reject(new Error("تعذر فتح الصورة"));
+    };
+    img.src = objUrl;
+  });
+}
+
+async function extractLocallyWithTesseract(blob, noteEl, areaId, meterFn) {
+  if (!noteEl || !blob) return "";
+  if (typeof Tesseract === "undefined") {
+    noteEl.classList.remove("view-hidden");
+    noteEl.textContent = "محرك قراءة الصور غير متوفر حالياً، اكتب النص يدوياً.";
+    return "";
+  }
+
+  ocrCancelFlag = false;
+  noteEl.classList.remove("view-hidden");
+  noteEl.innerHTML = `<span>جاري تجهيز قراءة الصورة... 0%</span><button type="button" class="btn btn-danger btn-sm" style="padding:4px 9px;font-size:11px" onclick="cancelOcrJob()">إلغاء</button>`;
+
+  // إتاحة 250ms للواجهة حتى تستقر بعد الرجوع من الكاميرا دون أي تجميد
+  await new Promise(r => setTimeout(r, 250));
+  if (ocrCancelFlag) return "";
+
+  try {
+    if (!ocrWorkerInstance) {
+      ocrWorkerInstance = await Tesseract.createWorker("eng", 1, {
+        logger: m => {
+          if (ocrCancelFlag) return;
+          if (m.status === "recognizing text" && typeof m.progress === "number") {
+            const span = noteEl.querySelector("span");
+            if (span) span.textContent = `جاري استخراج النص من الصورة... ${Math.round(m.progress * 100)}%`;
+          } else if (m.status === "loading language traineddata") {
+            const span = noteEl.querySelector("span");
+            if (span) span.textContent = "جاري تحميل قاموس القراءة (أول مرة فقط)...";
+          }
+        }
+      });
+    }
+
+    if (ocrCancelFlag) return "";
+    const ret = await Promise.race([
+      ocrWorkerInstance.recognize(blob),
+      new Promise((_, rej) => setTimeout(() => rej(new Error("timeout")), 35000))
+    ]);
+
+    if (ocrCancelFlag) return "";
+    const clean = (ret?.data?.text || "")
+      .replace(/\r\n/g, "\n")
+      .replace(/[ \t]+/g, " ")
+      .replace(/\n{3,}/g, "\n\n")
+      .trim();
+
+    if (clean) {
+      const ta = $(areaId);
+      ta.value = clean;
+      if (meterFn) meterFn();
+      noteEl.textContent = "✅ أصبح موضوعك في الصندوق الآن — يرجى مراجعته وتعديله إن لزم قبل الضغط على زر التصحيح.";
+      showToast("موضوعك أصبح في الصندوق! راجعه قبل التصحيح");
+      return clean;
+    }
+
+    noteEl.textContent = "لم يظهر نص واضح في الصورة، جرّب التصوير بإضاءة أوضح أو اكتب النص يدوياً.";
+    return "";
+  } catch (err) {
+    if (ocrWorkerInstance) {
+      try { ocrWorkerInstance.terminate(); } catch (e) {}
+      ocrWorkerInstance = null;
+    }
+    if (!ocrCancelFlag) {
+      noteEl.textContent = "تعذر قراءة الصورة بسرعة، يمكنك كتابة النص يدوياً في الصندوق.";
+    }
+    return "";
+  }
+}
+
+async function onPickImg(e, key) {
+  const file = e.target.files && e.target.files[0];
+  if (!file) return;
+  const map = {
+    topic: { box: "tdImgBox", prev: "tdImgPrev", note: "tdOcrNote", area: "tdAiEssay", meter: () => updateMeter("tdAiEssay", "tdWcLbl", "tdBarFill") },
+    standalone: { box: "sgImgBox", prev: "sgImgPrev", note: "sgOcrNote", area: "sgEssay", meter: () => updateMeter("sgEssay", "sgWcLbl", "sgBarFill") },
+    sim: { box: "simImgBox", prev: "simImgPrev", note: "simOcrNote", area: "simEssay", meter: updateSimMeter }
+  }[key];
+
+  try {
+    const { blob, previewUrl } = await downscaleImageToBlob(file, 960);
+    if (imgs[key]?.previewUrl) {
+      try { URL.revokeObjectURL(imgs[key].previewUrl); } catch (ex) {}
+    }
+    imgs[key] = { blob, previewUrl };
+    $(map.prev).src = previewUrl;
+    $(map.box).classList.remove("view-hidden");
+    playSfx("ok");
+    showToast("تم التقاط الصورة، جاري استخراج النص...");
+    await extractLocallyWithTesseract(blob, $(map.note), map.area, map.meter);
+  } catch (err) {
+    playSfx("bad");
+    showToast("تعذر معالجة الصورة، أعد المحاولة");
+  }
+}
+
+function clearImg(key) {
+  if (imgs[key]?.previewUrl) {
+    try { URL.revokeObjectURL(imgs[key].previewUrl); } catch (ex) {}
+  }
+  imgs[key] = { blob: null, previewUrl: null };
+  const map = {
+    topic: ["tdCameraInp", "tdGalleryInp", "tdImgBox", "tdOcrNote"],
+    standalone: ["sgCameraInp", "sgGalleryInp", "sgImgBox", "sgOcrNote"],
+    sim: ["simCameraInp", "simGalleryInp", "simImgBox", "simOcrNote"]
+  }[key];
+  if (map) {
+    if ($(map[0])) $(map[0]).value = "";
+    if ($(map[1])) $(map[1]).value = "";
+    if ($(map[2])) $(map[2]).classList.add("view-hidden");
+    if ($(map[3])) { $(map[3]).textContent = ""; $(map[3]).classList.add("view-hidden"); }
+  }
+}
+
+// ===== التصحيح والنماذج والأفكار + معالجة واضحة لخطأ Forbidden =====
+async function runAI(mode, ctx) {
+  const cfg = {
+    topic: { t: "tdAiTitle", e: "tdAiEssay", r: "tdAiRes", note: "tdOcrNote", meter: () => updateMeter("tdAiEssay", "tdWcLbl", "tdBarFill") },
+    standalone: { t: "sgTitle", e: "sgEssay", r: "sgRes", note: "sgOcrNote", meter: () => updateMeter("sgEssay", "sgWcLbl", "sgBarFill") },
+    sim: { t: "simTitle", e: "simEssay", r: "simRes", note: "simOcrNote", meter: updateSimMeter }
+  }[ctx];
+
+  const title = $(cfg.t).value.trim() || "Baccalaureate Topic";
+  let essay = $(cfg.e).value.trim();
+  const img = imgs[ctx];
+  const resBox = $(cfg.r);
+
+  if (mode === "grade" && !essay && img?.blob) {
+    essay = await extractLocallyWithTesseract(img.blob, $(cfg.note), cfg.e, cfg.meter);
+  }
+
+  if (mode === "grade" && !essay) {
+    playSfx("bad");
+    showToast("اكتب موضوعك أو اقرأه من صورة أولاً");
+    return;
+  }
+
+  const linesCount = essay.split(/\n+/).map(l => l.trim()).filter(Boolean).length;
+  const essayFormatNote =
+    "تنبيه شكل المقال الامتحاني: يجب أن يُكتب الموضوع كمقال مترابط بترك فراغ في بداية السطر الأول ووضع عنوان وكتابة الجمل وراء بعضها دون طف سطر بين الجمل. نبّه الطالب بوضوح إذا كان نصه مقسماً على أسطر متقطعة أو يفتقر لشكل المقال الصحيح.";
+
+  playSfx("tap");
+  resBox.classList.remove("view-hidden");
+  resBox.textContent = "جاري المعالجة مع المدرس الذكي...";
+
+  try {
+    const resp = await fetch(WORKER_URL, {
+      method: "POST",
+      mode: "cors",
+      credentials: "omit",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify({
+        mode,
+        stream: state.stream === "arts" ? "arts" : "science",
+        branch: state.stream === "arts" ? "أدبي" : "علمي",
+        title,
+        essay: mode === "grade" ? `${essay}\n\n[${essayFormatNote}]` : essay
+      })
+    });
+
+    const rawText = await resp.text();
+    let data = null;
+    try {
+      data = JSON.parse(rawText);
+    } catch (parseErr) {
+      if (resp.status === 403 || /forbidden/i.test(rawText)) {
+        playSfx("bad");
+        resBox.textContent =
+          "رفض السيرفر الطلب (403 Forbidden).\n" +
+          "السبب: حماية Cloudflare أو مفتاح Groq تمنع الطلب الحالي.\n" +
+          "الحل السريع: حدّث كود Cloudflare Worker بإضافة ترويسة User-Agent لطلبات Groq وتأكد من عدم تفعيل Bot Fight Mode على رابط السيرفر.";
+        return;
+      }
+      throw new Error(rawText || `HTTP ${resp.status}`);
+    }
+
+    if (resp.status === 403 || (data && /forbidden/i.test(String(data.error || "")))) {
+      playSfx("bad");
+      resBox.textContent =
+        "رفض السيرفر الطلب (403 Forbidden).\n" +
+        "السبب: قيود الحماية أو الصلاحيات على رابط السيرفر أو مفتاح Groq.\n" +
+        "الحل: حدّث كود Cloudflare Worker المرفق واضغط Deploy.";
+      return;
+    }
+
+    let out = data.result || data.error || "لم يتم استلام رد.";
+    if (!data.error && mode === "grade" && linesCount > 2) {
+      out += "\n\n📌 ملاحظة شكل المقال: يُرجى كتابة جمل الموضوع متصلة وراء بعضها في فقرة مقال واحدة بعد وضع العنوان وترك فراغ في بداية السطر الأول، دون طف سطر بين كل جملة وأخرى.";
+    }
+    resBox.textContent = out;
+
+    if (!data.error) {
+      state.history.unshift({
+        id: String(Date.now()),
+        date: new Date().toLocaleString("ar-SY", { hour12: true }),
+        branch: state.stream === "arts" ? "أدبي (60)" : "علمي (50)",
+        modeName: mode === "models" ? "نماذج + ترجمة" : (mode === "ideas" ? "أفكار قبل الكتابة" : "تصحيح موضوع"),
+        title,
+        words: wordCnt(essay),
+        body: out
+      });
+      state.history = state.history.slice(0, 30);
+      if (mode === "grade" && ctx === "topic" && currentTopic) state.progress[currentTopic.id] = "mastered";
+      saveState();
+      renderHome();
+      celebrate("تم الإنجاز وحفظ النتيجة في السجل ✓");
+    }
+  } catch (err) {
+    playSfx("bad");
+    resBox.textContent = "خطأ في الاتصال بالسيرفر: " + err.message;
+  }
+}
+
+function renderGoldenLinks() {
+  $("glCatPills").innerHTML = GL_CATS.map(c => `
+    <button class="fp-chip ${state.glCat === c.id ? "active" : ""}" onclick="pickGlCat('${c.id}',this)">${c.label}</button>
+  `).join("");
+
+  const items = state.glCat === "all" ? GOLDEN_LINKS : GOLDEN_LINKS.filter(x => x.cat === state.glCat);
+  $("glGrid").innerHTML = items.map(x => `
+    <div class="gl-card">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:3px">
+          <span class="gl-en">${esc(x.en)}</span>
+          <span class="tag">${esc(x.catAr)}</span>
+        </div>
+        <div class="gl-ar">${esc(x.ar)}</div>
+        <div class="gl-ex">${esc(x.ex)}</div>
+      </div>
+      <div style="display:flex;gap:5px">
+        <button class="btn btn-grad btn-sm" style="flex:1" onclick="insertGl('${x.en.replace(/'/g, "\\'")}')">+ إدراج</button>
+        <button class="btn btn-soft btn-sm" onclick="playSfx('tap');speakEn('${x.en.replace(/'/g, "\\'")}',0.9)">🔊</button>
+      </div>
+    </div>`).join("");
+}
+
+function pickGlCat(cat) {
+  playSfx("tap");
+  state.glCat = cat;
+  saveState();
+  renderGoldenLinks();
+}
+
+function insertGl(phrase) {
+  playSfx("ok");
+  const ta = $("simEssay");
+  const sp = ta.value && !/\s$/.test(ta.value) ? " " : "";
+  ta.value = ta.value + sp + phrase + " ";
+  ta.focus();
+  updateSimMeter();
+  showToast("تم إدراج الرابط: " + phrase);
+}
+
+// ===== نافذة تأكيد الحذف في سجل التصحيح =====
+let confirmCallback = null;
+
+function openConfirmModal(title, msg, onYes) {
+  playSfx("tap");
+  $("confirmTitle").textContent = title;
+  $("confirmMsg").textContent = msg;
+  confirmCallback = onYes;
+  $("confirmBackdrop").classList.remove("view-hidden");
+}
+
+function closeConfirmModal(accepted) {
+  $("confirmBackdrop").classList.add("view-hidden");
+  const cb = confirmCallback;
+  confirmCallback = null;
+  if (accepted && typeof cb === "function") cb();
+}
+
+function shareHistItem(id) {
+  const item = state.history.find(x => x.id === String(id));
+  if (!item) return;
+  playSfx("tap");
+  const txt = [
+    "اليونسيون — المدرس محمد اليونس",
+    `${item.modeName} • ${item.branch}`,
+    `الموضوع: ${item.title}`,
+    `الكلمات: ${item.words} • ${item.date}`,
+    "──────────────",
+    item.body
+  ].join("\n");
+  if (navigator.share) navigator.share({ title: item.title, text: txt }).catch(() => {});
+  else navigator.clipboard?.writeText(txt).then(() => showToast("تم نسخ التقرير للمشاركة ✓"));
+}
+
+function delHistItem(id) {
+  const item = state.history.find(x => x.id === String(id));
+  const label = item ? `«${item.title}»` : "هذا العنصر";
+  openConfirmModal(
+    "تأكيد حذف عنصر من السجل",
+    `هل أنت متأكد من حذف ${label} من سجل التصحيح؟`,
+    () => {
+      state.history = state.history.filter(x => x.id !== String(id));
+      saveState();
+      renderHome();
+      renderHistory();
+      showToast("تم حذف العنصر من السجل ✓");
+    }
+  );
+}
+
+function clearAllHistory() {
+  if (!state.history.length) {
+    showToast("السجل فارغ بالفعل");
+    return;
+  }
+  openConfirmModal(
+    "تأكيد مسح السجل بالكامل",
+    `سيتم حذف جميع العمليات المحفوظة (${state.history.length}) نهائياً. هل تريد الاستمرار؟`,
+    () => {
+      state.history = [];
+      saveState();
+      renderHome();
+      renderHistory();
+      showToast("تم مسح السجل بالكامل ✓");
+    }
+  );
+}
+
+function renderHistory() {
+  $("histCountLbl").textContent = `${state.history.length} عملية محفوظة`;
+  if (!state.history.length) {
+    $("histList").innerHTML = `<div class="panel" style="text-align:center;color:var(--muted);font-weight:800">لا يوجد تصحيحات محفوظة بعد.</div>`;
+    return;
+  }
+  $("histList").innerHTML = state.history.map(h => `
+    <div class="hist-card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div class="en" style="font-size:14px;font-weight:800;color:var(--p);text-align:left">${esc(h.title)}</div>
+        <span class="tag">${esc(h.branch)}</span>
+      </div>
+      <div style="font-size:11px;color:var(--muted);font-weight:700;margin-top:4px">${esc(h.modeName)} • ${h.words} كلمة • ${esc(h.date)}</div>
+      <div class="hist-body" id="hb-${esc(h.id)}">${esc(h.body)}</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px">
+        <button class="btn btn-soft btn-sm" onclick="playSfx('tap');$('hb-${esc(h.id)}').classList.toggle('open')">عرض / طي</button>
+        <button class="btn btn-grad btn-sm" onclick="shareHistItem('${esc(h.id)}')">مشاركة التقرير</button>
+        <button class="btn btn-danger btn-sm" onclick="delHistItem('${esc(h.id)}')">حذف</button>
+      </div>
+    </div>`).join("");
+}
+
+// ===== طي/فتح بطاقة قواعد الفقرة في قسم المواضيع =====
+function toggleParaGuide() {
+  playSfx("tap");
+  const body = $("paraGuideBody");
+  const tag = $("paraGuideTag");
+  const hidden = body.classList.toggle("view-hidden");
+  tag.textContent = hidden ? "عرض القواعد ▼" : "إخفاء ▲";
+}
+
+// ===== قسم الحفظ بالاستماع الذكي (مطوي افتراضياً + أوضاع ذكية + عداد تنازلي) =====
+let listenPanelOpen = false;
+let listenTimer = null;
+let listenCountdownInterval = null;
+let listenState = "idle"; // idle | playing | waiting | paused
+let listenSpeed = 1.0;
+let listenBlindMode = false;
+let listenSteps = [];
+let listenStepIdx = 0;
+let listenCompletedSet = new Set();
+let listenWaitRemaining = 0;
+let listenPausedPhase = null; // "speaking" | "waiting"
+
+function toggleListenAccordion() {
+  playSfx("tap");
+  listenPanelOpen = !listenPanelOpen;
+  const panel = $("listenMemorizePanel");
+  const wrap = $("listenBodyWrap");
+  panel.classList.toggle("open", listenPanelOpen);
+  wrap.classList.toggle("view-hidden", !listenPanelOpen);
+  if (listenState === "idle") {
+    $("listenStatusBadge").textContent = listenPanelOpen ? "مفتوح" : "اضغط للفتح";
+  }
+  if (listenPanelOpen) {
+    populateListenSelect();
+    renderListenLines([], listenCompletedSet);
+  }
+}
+
+function populateListenSelect() {
+  const sel = $("listenTopicSel");
+  if (!sel) return;
+  const list = getList();
+  const prevVal = sel.value;
+  sel.innerHTML = list.map(t =>
+    `<option value="${esc(t.id)}">${t.num}. ${esc(t.title)} (${t.sentences.length} جمل)</option>`
+  ).join("");
+  if (prevVal && list.some(t => t.id === prevVal)) sel.value = prevVal;
+}
+
+function getSelectedListenTopic() {
+  const id = $("listenTopicSel")?.value;
+  const list = getList();
+  return list.find(t => t.id === id) || list[0] || null;
+}
+
+function toggleListenBlind() {
+  playSfx("tap");
+  listenBlindMode = !listenBlindMode;
+  $("btnListenBlind").textContent = listenBlindMode
+    ? "👁 وضع اختبار الأذن مُفعّل (اضغط لإظهار النصوص)"
+    : "🙈 وضع اختبار الأذن: إخفاء النص الإنكليزي أثناء الاستماع";
+  const activeIndices = (listenSteps[listenStepIdx] && listenState !== "idle")
+    ? listenSteps[listenStepIdx].indices
+    : [];
+  renderListenLines(activeIndices, listenCompletedSet);
+}
+
+function toggleListenSpeed() {
+  playSfx("tap");
+  if (listenSpeed === 1.0) listenSpeed = 0.75;
+  else if (listenSpeed === 0.75) listenSpeed = 1.15;
+  else listenSpeed = 1.0;
+  const label = listenSpeed === 0.75 ? "🐢 سرعة بطيئة (0.75x)" : (listenSpeed === 1.15 ? "⚡ سرعة سريعة (1.15x)" : "🐢 سرعة عادية (1.0x)");
+  $("btnListenSpeed").textContent = label;
+}
+
+function clearListenTimers() {
+  clearTimeout(listenTimer);
+  listenTimer = null;
+  clearInterval(listenCountdownInterval);
+  listenCountdownInterval = null;
+  $("listenCountdownPill").classList.add("view-hidden");
+}
+
+function updateListenButtons() {
+  const startBtn = $("btnListenStart");
+  const repBtn = $("btnListenRepeatStep");
+  const skipBtn = $("btnListenSkipWait");
+  if (!startBtn) return;
+
+  if (listenState === "idle") {
+    startBtn.textContent = "▶ ابدأ الحفظ";
+    repBtn.disabled = true;
+    skipBtn.disabled = true;
+  } else if (listenState === "paused") {
+    startBtn.textContent = "▶ متابعة";
+    repBtn.disabled = false;
+    skipBtn.disabled = listenPausedPhase !== "waiting";
+  } else {
+    startBtn.textContent = "⏸ إيقاف مؤقت";
+    repBtn.disabled = false;
+    skipBtn.disabled = listenState !== "waiting";
+  }
+}
+
+function renderListenLines(activeSet, completedSet, customBanner) {
+  const box = $("listenLinesBox");
+  const banner = $("listenStepBanner");
+  if (!box || !banner) return;
+  const topic = getSelectedListenTopic();
+  if (!topic) return;
+
+  if (customBanner) banner.textContent = customBanner;
+  const totalSteps = listenSteps.length || 1;
+  const pct = listenState === "idle" ? 0 : Math.min(100, Math.round((listenStepIdx / totalSteps) * 100));
+  $("listenBarFill").style.width = `${pct}%`;
+
+  box.innerHTML = topic.sentences.map(([en, ar], idx) => {
+    const isAct = activeSet && activeSet.includes(idx);
+    const isDone = completedSet && completedSet.has(idx);
+    const enClass = listenBlindMode ? "sent-en listen-en-masked" : "sent-en";
+    const clickAttr = listenBlindMode ? `onclick="this.classList.toggle('revealed');playSfx('tap')"` : "";
+    return `
+      <div class="listen-line ${isAct ? "active-play" : ""} ${isDone ? "done-play" : ""}" id="ll-${idx}">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:4px">
+          <div style="display:flex;align-items:center;gap:6px">
+            <span class="sent-num">${idx + 1}</span>
+            <span style="font-size:10.5px;font-weight:800;color:${isAct ? "var(--t2)" : "var(--muted)"}">${isAct ? "🔊 تُسمع الآن" : (isDone ? "✓ تم الاستماع" : "بانتظار الدور")}</span>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" style="padding:4px 8px;font-size:11px" onclick="playSfx('tap');speakEn('${en.replace(/'/g, "\\'")}',${listenSpeed})">🔊</button>
+        </div>
+        <div class="${enClass}" style="margin-bottom:4px" ${clickAttr}>${esc(en)}</div>
+        <div class="sent-ar" style="padding-top:4px;font-size:12.5px">${esc(ar)}</div>
+      </div>`;
+  }).join("");
+
+  if (activeSet && activeSet.length) {
+    const activeEl = $("ll-" + activeSet[0]);
+    if (activeEl && box.contains(activeEl)) {
+      box.scrollTo({ top: Math.max(0, activeEl.offsetTop - box.offsetTop - 16), behavior: "smooth" });
+    }
+  }
+}
+
+function buildSmartListenSteps(sentences, mode) {
+  const steps = [];
+  if (mode === "repeat2") {
+    for (let i = 0; i < sentences.length; i++) {
+      steps.push({ type: "speak", indices: [i], label: `الجملة (${i + 1}) — المرة الأولى` });
+      steps.push({ type: "speak", indices: [i], label: `الجملة (${i + 1}) — التكرار الثاني للتثبيت` });
+    }
+  } else if (mode === "shadow") {
+    for (let i = 0; i < sentences.length; i++) {
+      steps.push({ type: "recall", indices: [i], label: `اختبر نفسك: قل الجملة (${i + 1}) بالإنكليزية من الترجمة خلال 5 ثوانٍ` });
+      steps.push({ type: "speak", indices: [i], label: `استمع وتأكد من نطق الجملة (${i + 1})` });
+    }
+  } else {
+    // cumulative: جملة 1 -> 5 ث -> جملة 2 -> 5 ث -> ربط 1+2 -> جملة 3 -> جملة 4 -> ربط 3+4 -> مراجعة كاملة
+    for (let i = 0; i < sentences.length; i++) {
+      steps.push({
+        type: "speak",
+        indices: [i],
+        label: `الاستماع للجملة (${i + 1}) وحدها`
+      });
+      if (i % 2 === 1 || (i === sentences.length - 1 && i > 0)) {
+        steps.push({
+          type: "speak",
+          indices: [i - 1, i],
+          label: `ربط الجملتين (${i}) و (${i + 1}) معاً`
+        });
+      }
+    }
+    if (sentences.length > 2) {
+      steps.push({
+        type: "speak",
+        indices: sentences.map((_, idx) => idx),
+        label: "المراجعة النهائية للموضوع كاملاً سماعياً"
+      });
+    }
+  }
+  return steps;
+}
+
+function playSequenceWithSpeed(texts, speed, onDone) {
+  const chunks = [];
+  texts.forEach(t => {
+    const clean = String(t || "").replace(/\s+/g, " ").trim();
+    if (!clean) return;
+    for (let i = 0; i < clean.length; i += 175) {
+      chunks.push(clean.slice(i, i + 175));
+    }
+  });
+  if (!chunks.length) { onDone(); return; }
+  const slow = speed < 0.9;
+
+  function nextChunk() {
+    if (listenState !== "playing") return;
+    if (!chunks.length) { onDone(); return; }
+    const part = chunks.shift();
+    if (ttsAudio) {
+      ttsAudio.onended = null;
+      ttsAudio.onerror = null;
+      ttsAudio.pause();
+      ttsAudio = null;
+    }
+    const url = `${WORKER_URL}/tts?text=${encodeURIComponent(part)}&slow=${slow ? "1" : "0"}`;
+    const a = new Audio(url);
+    if (speed > 1.05) a.playbackRate = speed;
+    ttsAudio = a;
+    let done = false;
+    const finishOnce = () => {
+      if (done) return;
+      done = true;
+      nextChunk();
+    };
+    a.onended = finishOnce;
+    a.onerror = () => {
+      if ("speechSynthesis" in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(part);
+          u.lang = "en-US";
+          u.rate = speed;
+          u.onend = finishOnce;
+          u.onerror = finishOnce;
+          window.speechSynthesis.speak(u);
+          return;
+        } catch (e) {}
+      }
+      finishOnce();
+    };
+    a.play().catch(() => a.onerror());
+  }
+  nextChunk();
+}
+
+function startWaitCountdown(seconds, onFinish) {
+  clearListenTimers();
+  listenState = "waiting";
+  listenWaitRemaining = seconds;
+  updateListenButtons();
+
+  const pill = $("listenCountdownPill");
+  pill.classList.remove("view-hidden");
+  pill.textContent = `${listenWaitRemaining}s`;
+
+  listenCountdownInterval = setInterval(() => {
+    if (listenState !== "waiting") return;
+    listenWaitRemaining--;
+    if (listenWaitRemaining > 0) {
+      pill.textContent = `${listenWaitRemaining}s`;
+    } else {
+      clearListenTimers();
+      onFinish();
+    }
+  }, 1000);
+}
+
+function executeListenStep() {
+  if (listenState === "paused" || listenState === "idle") return;
+  const topic = getSelectedListenTopic();
+  if (!topic) { stopListenDrill(); return; }
+
+  if (listenStepIdx >= listenSteps.length) {
+    listenState = "idle";
+    clearListenTimers();
+    updateListenButtons();
+    $("listenBarFill").style.width = "100%";
+    $("listenStatusBadge").textContent = "اكتمل الحفظ ✓";
+    $("listenSubHint").textContent = "أحسنت! اكتملت دورة الحفظ بالاستماع";
+    renderListenLines([], listenCompletedSet, "أحسنت! اكتملت دورة الحفظ بالاستماع لهذا الموضوع.");
+    celebrate("أتممت دورة الحفظ بالاستماع بنجاح 🎧");
+    return;
+  }
+
+  const step = listenSteps[listenStepIdx];
+  const stepCounter = `(${listenStepIdx + 1}/${listenSteps.length})`;
+
+  if (step.type === "recall") {
+    $("listenStatusBadge").textContent = `تسميع ${stepCounter}`;
+    renderListenLines(step.indices, listenCompletedSet, `${stepCounter} ${step.label}`);
+    startWaitCountdown(5, () => {
+      listenStepIdx++;
+      executeListenStep();
+    });
+    return;
+  }
+
+  listenState = "playing";
+  updateListenButtons();
+  const texts = step.indices.map(idx => topic.sentences[idx]?.[0] || "");
+  $("listenStatusBadge").textContent = `استماع ${stepCounter}`;
+  renderListenLines(step.indices, listenCompletedSet, `${stepCounter} ${step.label} — جاري النطق...`);
+
+  playSequenceWithSpeed(texts, listenSpeed, () => {
+    if (listenState !== "playing") return;
+    step.indices.forEach(idx => listenCompletedSet.add(idx));
+    renderListenLines(step.indices, listenCompletedSet, `${stepCounter} ${step.label} — ردّد الجملة في ذهنك (5 ثوانٍ)...`);
+    startWaitCountdown(5, () => {
+      listenStepIdx++;
+      executeListenStep();
+    });
+  });
+}
+
+function startOrPauseListen() {
+  playSfx("tap");
+  const topic = getSelectedListenTopic();
+  if (!topic || !topic.sentences.length) {
+    showToast("اختر موضوعاً أولاً");
+    return;
+  }
+
+  if (listenState === "idle") {
+    stopSpeak();
+    clearListenTimers();
+    const mode = $("listenModeSel")?.value || "cumulative";
+    listenSteps = buildSmartListenSteps(topic.sentences, mode);
+    listenStepIdx = 0;
+    listenCompletedSet = new Set();
+    listenState = "playing";
+    $("listenSubHint").textContent = `قيد التدريب: ${topic.title}`;
+    executeListenStep();
+    return;
+  }
+
+  if (listenState === "playing" || listenState === "waiting") {
+    listenPausedPhase = listenState;
+    listenState = "paused";
+    stopSpeak();
+    clearListenTimers();
+    $("listenStatusBadge").textContent = "متوقف مؤقتاً";
+    $("listenStepBanner").textContent = "تم الإيقاف المؤقت — اضغط (متابعة) للاستكمال.";
+    updateListenButtons();
+    return;
+  }
+
+  if (listenState === "paused") {
+    if (listenPausedPhase === "waiting" && listenWaitRemaining > 0) {
+      startWaitCountdown(listenWaitRemaining, () => {
+        listenStepIdx++;
+        executeListenStep();
+      });
+    } else {
+      listenState = "playing";
+      executeListenStep();
+    }
+  }
+}
+
+function repeatCurrentListenStep() {
+  if (listenState === "idle") return;
+  playSfx("tap");
+  stopSpeak();
+  clearListenTimers();
+  listenState = "playing";
+  executeListenStep();
+}
+
+function skipListenWait() {
+  if (listenState !== "waiting" && !(listenState === "paused" && listenPausedPhase === "waiting")) return;
+  playSfx("tap");
+  clearListenTimers();
+  listenStepIdx++;
+  listenState = "playing";
+  executeListenStep();
+}
+
+function onSelectListenTopic() {
+  stopListenDrill();
+  const topic = getSelectedListenTopic();
+  if (topic) {
+    $("listenSubHint").textContent = `الموضوع المختار: ${topic.title}`;
+    renderListenLines([], new Set(), `الموضوع: ${topic.title} — اضغط (ابدأ الحفظ) للبدء.`);
+  }
+}
+
+function stopListenDrill() {
+  listenState = "idle";
+  listenSteps = [];
+  listenStepIdx = 0;
+  listenCompletedSet = new Set();
+  listenPausedPhase = null;
+  clearListenTimers();
+  stopSpeak();
+  updateListenButtons();
+  if ($("listenBarFill")) $("listenBarFill").style.width = "0%";
+  if ($("listenStatusBadge")) $("listenStatusBadge").textContent = listenPanelOpen ? "جاهز" : "اضغط للفتح";
+  if ($("listenSubHint")) $("listenSubHint").textContent = "اضغط لفتح المدرب السماعي التراكمي (حفظ بالأذن فقط)";
+  const topic = getSelectedListenTopic();
+  if (topic) {
+    renderListenLines([], new Set(), `الموضوع: ${topic.title} — اضغط (ابدأ الحفظ) للبدء.`);
+  }
+}
+
+const _origSetStream = setStream;
+setStream = function(tr) {
+  stopListenDrill();
+  _origSetStream(tr);
+  populateListenSelect();
+  renderListenLines([], new Set());
+};
+
+const _origGoTab = goTab;
+goTab = function(tab) {
+  if (tab !== "home" && listenState !== "idle") stopListenDrill();
+  _origGoTab(tab);
+  if (tab === "home") {
+    populateListenSelect();
+    if (listenPanelOpen) renderListenLines([], listenCompletedSet);
+  }
+};
+
+loadState();
+applyUI();
+fillPresets("sgPresetSel");
+fillPresets("simPresetSel");
+populateListenSelect();
+renderHome();
+renderTopics();
+renderGoldenLinks();
+renderListenLines([], new Set());
+updateListenButtons();
+updateSimClock();
+
+</script>
+</body>
+</html>
